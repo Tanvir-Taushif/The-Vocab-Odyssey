@@ -2189,6 +2189,418 @@
       background: var(--surface-2);
     }
 
+    /* ==========================================================================
+       QUIZ SOURCE TABS (Word Smart | IBA | SAT)
+       ========================================================================== */
+    .quiz-source-tabs {
+      margin-bottom: 18px;
+    }
+
+    .quiz-source-tabs .set-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .src-count {
+      color: var(--faint);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .set-btn.active .src-count {
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       SAT PRACTICE
+       ========================================================================== */
+    .sat-sections {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .sat-sections .pr-mode {
+      min-height: 0;
+    }
+
+    .sat-sec-meta {
+      margin-top: auto;
+      padding-top: 4px;
+      color: var(--faint);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 600px) {
+      .sat-sections {
+        grid-template-columns: 1fr;
+      }
+
+      .sat-sections .pr-mode {
+        display: grid;
+        grid-template-columns: 40px 1fr;
+        column-gap: 12px;
+        row-gap: 2px;
+        align-items: center;
+      }
+
+      .sat-sections .pr-mode-icon {
+        grid-row: span 3;
+        margin: 0;
+      }
+
+      .sat-sec-meta {
+        padding-top: 0;
+      }
+    }
+
+    .sat-modes {
+      margin-bottom: 14px;
+    }
+
+    .sat-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      margin: 12px 2px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .sat-info strong {
+      color: var(--text);
+    }
+
+    .sat-best {
+      color: var(--gold-ink);
+      font-weight: 700;
+    }
+
+    .sat-q-card {
+      margin-bottom: 14px;
+      padding: 22px 22px 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      box-shadow: var(--float-shadow);
+    }
+
+    .sat-q-card.pr-in {
+      animation: pr-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .sat-q-label {
+      margin-bottom: 8px;
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .sat-instructions {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .sat-q {
+      font-family: var(--font-word);
+      font-size: 1.14rem;
+      font-weight: 500;
+      line-height: 1.75;
+      color: var(--text);
+    }
+
+    .sat-blank {
+      display: inline-block;
+      width: 4.2em;
+      margin: 0 3px;
+      border-bottom: 2px solid var(--primary);
+      transform: translateY(-3px);
+    }
+
+    .sat-ul {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--primary);
+    }
+
+    .sat-ul sub {
+      margin-left: 2px;
+      color: var(--primary);
+      font: 800 0.68rem var(--font-ui);
+      vertical-align: -0.35em;
+    }
+
+    .sat-options .pr-option {
+      min-height: 54px;
+      font-size: 1.05rem;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .sat-options.is-long .pr-option {
+      font-family: var(--font-ui);
+      font-size: 0.98rem;
+    }
+
+    .pr-option.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--text);
+    }
+
+    .pr-option.selected .pr-key {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .sat-play-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      margin-top: 16px;
+    }
+
+    .sat-play-actions .btn-action {
+      max-width: none;
+    }
+
+    .sat-hint {
+      margin: 10px 0 0;
+      color: var(--faint);
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    .sat-clock {
+      font-size: 1.35rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      transition: color 0.3s;
+    }
+
+    .timer-sticky.warn .sat-clock {
+      color: #f2c14e;
+    }
+
+    .timer-sticky .timer-fill.no-anim {
+      transition: none;
+    }
+
+    .fc-dot.skipped {
+      background: var(--faint);
+    }
+
+    /* Results & review */
+    .sat-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 12px;
+    }
+
+    .sat-review-item {
+      margin-bottom: 12px;
+      padding: 18px 18px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--line);
+      border-radius: var(--r-md);
+    }
+
+    .sat-review-item.is-right {
+      border-left-color: var(--success);
+    }
+
+    .sat-review-item.is-wrong {
+      border-left-color: var(--danger);
+    }
+
+    .sat-review-item.is-skipped {
+      border-left-color: var(--faint);
+    }
+
+    .sat-review-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .sat-review-head .q-number {
+      grid-row: auto;
+      margin: 0;
+    }
+
+    .sat-status {
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .is-right .sat-status {
+      color: var(--success);
+    }
+
+    .is-wrong .sat-status {
+      color: var(--danger);
+    }
+
+    .is-skipped .sat-status {
+      color: var(--muted);
+    }
+
+    .sat-review-item .sat-q {
+      font-size: 1.04rem;
+    }
+
+    .sat-opt-list {
+      display: grid;
+      gap: 6px;
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .sat-opt-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: var(--r-sm);
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+
+    .sat-opt-list li .pr-key {
+      width: 24px;
+      height: 24px;
+    }
+
+    .sat-opt-list li.correct {
+      background: var(--success-bg);
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .sat-opt-list li.correct .pr-key {
+      background: var(--success);
+      color: var(--surface);
+    }
+
+    .sat-opt-list li.chosen {
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .sat-opt-list li.chosen .pr-key {
+      background: var(--danger);
+      color: var(--surface);
+    }
+
+    .sat-tag {
+      margin-left: auto;
+      padding-left: 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .sat-explain {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: var(--r-md);
+      background: var(--surface-2);
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    .sat-explain-title {
+      margin-bottom: 4px;
+      color: var(--success);
+      font-weight: 800;
+    }
+
+    .sat-explain p {
+      margin: 0;
+    }
+
+    .sat-explain p + p {
+      margin-top: 8px;
+    }
+
+    .sat-corrected {
+      color: var(--muted);
+    }
+
+    .sat-corrected em {
+      color: var(--text);
+      font-family: var(--font-word);
+      font-style: normal;
+    }
+
+    .sat-skill {
+      margin-top: 8px;
+      color: var(--faint);
+      font-size: 0.82rem;
+    }
+
+    .sat-lookup {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .sat-why {
+      margin-top: 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+    }
+
+    .sat-why summary {
+      padding: 11px 14px;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sat-why ul {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0 14px 14px;
+      list-style: none;
+    }
+
+    .sat-why li {
+      display: flex;
+      gap: 10px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .sat-why li .pr-key {
+      flex: none;
+      width: 22px;
+      height: 22px;
+      font-size: 0.74rem;
+    }
+
+    .sat-why li .pr-key.chosen {
+      background: var(--danger);
+      color: var(--surface);
+    }
+
     /* Five tabs: tighter spacing */
     @media (max-width: 920px) and (min-width: 721px) {
       .nav-tab {
@@ -2200,200 +2612,6 @@
       .nav-icon {
         width: 48px;
       }
-    }
-
-    /* ==========================================================================
-       FLASHCARDS: browse by quiz or by meaning (Vocab Gangs)
-       ========================================================================== */
-    .fc-mode-tabs {
-      margin-bottom: 14px;
-    }
-
-    .fc-gang-head {
-      margin-top: 22px;
-    }
-
-    .fc-gang-list {
-      display: grid;
-      gap: 8px;
-    }
-
-    .fc-gang-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      width: 100%;
-      padding: 12px 12px 12px 14px;
-      text-align: left;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--r-md);
-      color: var(--text);
-      cursor: pointer;
-      transition: border-color 0.2s, transform 0.15s;
-    }
-
-    .fc-gang-row:hover {
-      border-color: var(--primary);
-    }
-
-    .fc-gang-row:active {
-      transform: scale(0.99);
-    }
-
-    .fc-gang-row > .icon {
-      color: var(--faint);
-    }
-
-    .fc-gang-num {
-      flex: none;
-      min-width: 42px;
-      height: 32px;
-      padding: 0 8px;
-      display: grid;
-      place-items: center;
-      border-radius: var(--r-sm);
-      background: var(--surface-2);
-      color: var(--primary);
-      font-size: 0.85rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .fc-gang-text {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .fc-gang-title {
-      display: block;
-      font-size: 0.98rem;
-      font-weight: 700;
-      line-height: 1.35;
-    }
-
-    .fc-gang-meta {
-      display: block;
-      margin-top: 3px;
-      color: var(--muted);
-      font-family: var(--font-word);
-      font-size: 0.86rem;
-      overflow: hidden;
-      white-space: nowrap;
-      text-overflow: ellipsis;
-    }
-
-    .fc-gang-meta strong {
-      color: var(--gold-ink);
-    }
-
-    /* "Flashcards" shortcut on each Vocab Gang in Search */
-    .group-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .group-head-text {
-      min-width: 0;
-    }
-
-    .group-study {
-      flex: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 36px;
-      padding: 0 12px;
-      border: 1px solid var(--line);
-      border-radius: var(--r-pill);
-      background: var(--surface);
-      color: var(--primary);
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: border-color 0.2s;
-    }
-
-    .group-study:hover {
-      border-color: var(--primary);
-    }
-
-    .group-study .icon {
-      width: 15px;
-      height: 15px;
-    }
-
-    /* ==========================================================================
-       SEARCH: "Did you mean…?"
-       ========================================================================== */
-    .dym-empty {
-      padding: 28px 20px;
-      text-align: center;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--r-lg);
-    }
-
-    .dym-title {
-      color: var(--text);
-      font-size: 1.02rem;
-      font-weight: 700;
-      overflow-wrap: anywhere;
-    }
-
-    .dym-label {
-      margin: 14px 0 10px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .dym-hint {
-      margin: 8px 0 0;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .dym-chips {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .dym-chip {
-      min-height: 44px;
-      padding: 0 18px;
-      border: 1px solid transparent;
-      border-radius: var(--r-pill);
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-family: var(--font-word);
-      font-size: 1.1rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: border-color 0.2s;
-    }
-
-    .dym-chip:hover {
-      border-color: var(--primary);
-    }
-
-    .dym-inline {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 16px;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .dym-inline .dym-chip {
-      min-height: 36px;
-      padding: 0 14px;
-      font-size: 1rem;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2464,7 +2682,7 @@
           <span class="mode-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="14" height="14" rx="2.5"/><path d="M7 3h11.5A2.5 2.5 0 0 1 21 5.5V17"/></svg></span>
           <span class="mode-text">
             <span class="mode-title">Flashcards</span>
-            <span class="mode-desc">Study by quiz or by Vocab Gang, and hear words read aloud.</span>
+            <span class="mode-desc">Flip through each quiz’s words and hear them read aloud.</span>
           </span>
           <span class="mode-chev"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
         </button>
@@ -2480,13 +2698,13 @@
           <span class="mode-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>
           <span class="mode-text">
             <span class="mode-title">Practice quizzes</span>
-            <span class="mode-desc">Timed fill-in-the-blank tests for every chapter.</span>
+            <span class="mode-desc">Timed Word Smart, IBA and SAT tests with explanations.</span>
           </span>
           <span class="mode-chev"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
         </button>
       </div>
 
-      <p class="landing-note">2,100+ words from Word Smart I &amp; II and IBA past questions.</p>
+      <p class="landing-note">2,100+ words from Word Smart I &amp; II and IBA past questions, plus 1,700+ SAT writing questions.</p>
     </div>
 
     <!-- SEARCH -->
@@ -2516,15 +2734,11 @@
     <div id="cards-app-tab" class="tab-content">
       <div class="header">
         <h1>Flashcards</h1>
-        <p>Study by quiz or by meaning. Tap a card to flip it, and swipe to turn the page.</p>
+        <p>Pick a group, tap a card to flip it, and swipe to turn the page.</p>
       </div>
 
       <!-- Group list -->
       <div id="fc-groups-view">
-        <div class="set-tabs fc-mode-tabs" role="tablist" aria-label="Browse flashcards">
-          <button class="set-btn active" id="fc-mode-quiz" role="tab" aria-selected="true" onclick="setBrowseMode('quiz')">By quiz</button>
-          <button class="set-btn" id="fc-mode-gang" role="tab" aria-selected="false" onclick="setBrowseMode('gang')">By meaning</button>
-        </div>
         <div class="field">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <input type="text" id="fc-filter" class="field-input" autocomplete="off"
@@ -2658,9 +2872,92 @@
       <div class="quiz-container">
         <div class="header">
           <h1>Quizzes</h1>
-          <p>Word Smart and IBA practice, with 30 seconds per question.</p>
+          <p>Word Smart, IBA and SAT practice, with 30 seconds per question.</p>
         </div>
 
+        <!-- Source switcher: Word Smart | IBA | SAT -->
+        <div class="set-tabs quiz-source-tabs" role="tablist" aria-label="Quiz source">
+          <button class="set-btn active" id="src-btn-ws" role="tab" aria-selected="true" onclick="switchQuizSource('ws')">Word Smart</button>
+          <button class="set-btn" id="src-btn-iba" role="tab" aria-selected="false" onclick="switchQuizSource('iba')">IBA</button>
+          <button class="set-btn" id="src-btn-sat" role="tab" aria-selected="false" onclick="switchQuizSource('sat')">SAT</button>
+        </div>
+
+        <!-- SAT PRACTICE -->
+        <div id="sat-panel" class="hidden">
+          <!-- Setup -->
+          <div id="sat-setup">
+            <span class="pr-label">Choose a section</span>
+            <div class="sat-sections" id="sat-sections">
+              <button class="pr-mode active" data-sec="sc" aria-pressed="true" onclick="selectSatSection('sc')">
+                <span class="pr-mode-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h6"/><path d="M14 12h6" stroke-dasharray="2 2"/><path d="M4 17h16"/></svg></span>
+                <span class="pr-mode-title">Sentence Completion</span>
+                <span class="pr-mode-desc">Pick the word or pair of words that best fills the blanks.</span>
+                <span class="sat-sec-meta" data-meta="sc"></span>
+              </button>
+              <button class="pr-mode" data-sec="is" aria-pressed="false" onclick="selectSatSection('is')">
+                <span class="pr-mode-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
+                <span class="pr-mode-title">Improving Sentences</span>
+                <span class="pr-mode-desc">Choose the best way to rewrite the underlined part.</span>
+                <span class="sat-sec-meta" data-meta="is"></span>
+              </button>
+              <button class="pr-mode" data-sec="se" aria-pressed="false" onclick="selectSatSection('se')">
+                <span class="pr-mode-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M8.5 11h5"/></svg></span>
+                <span class="pr-mode-title">Sentence Errors</span>
+                <span class="pr-mode-desc">Spot the underlined part that contains an error.</span>
+                <span class="sat-sec-meta" data-meta="se"></span>
+              </button>
+            </div>
+
+            <div class="set-tabs sat-modes">
+              <button class="set-btn active" id="sat-mode-test" onclick="selectSatMode('test')">Full test</button>
+              <button class="set-btn" id="sat-mode-quick" onclick="selectSatMode('quick')">Quick round</button>
+            </div>
+
+            <div id="sat-test-picker" class="select-wrap">
+              <select id="sat-test-select" class="quiz-select-box" onchange="satTestChanged()" aria-label="Choose a test"></select>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+
+            <div class="sat-info" id="sat-info"></div>
+
+            <div class="pr-start-row">
+              <button class="btn-action" id="sat-start-btn" onclick="startSat()"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></svg><span>Start</span></button>
+            </div>
+            <p class="pr-note">One question at a time, 30 seconds each. When the clock runs out, the test moves on. Answers, explanations and why each wrong choice is wrong appear after you submit.</p>
+            <p id="sat-loading" class="no-results hidden">Loading SAT questions...</p>
+          </div>
+
+          <!-- Playing -->
+          <div id="sat-play" class="hidden">
+            <div class="pr-top">
+              <button class="fc-back-btn" onclick="finishSat(true)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>End &amp; submit</span></button>
+              <div class="pr-counter" id="sat-counter">1 / 10</div>
+            </div>
+            <div class="fc-dots" id="sat-dots" aria-hidden="true"></div>
+            <div id="sat-timer-bar" class="timer-sticky">
+              <span class="timer-label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Time for this question</span>
+              <span id="sat-timer-clock" class="sat-clock">00:30</span>
+              <div class="timer-track"><div class="timer-fill" id="sat-timer-fill"></div></div>
+            </div>
+            <div style="height:14px"></div>
+            <div class="sat-q-card" id="sat-q-card">
+              <div class="sat-q-label" id="sat-q-label"></div>
+              <p class="sat-instructions" id="sat-instructions"></p>
+              <div class="sat-q" id="sat-q"></div>
+            </div>
+            <div class="pr-options sat-options" id="sat-options"></div>
+            <div class="sat-play-actions">
+              <button class="btn-action" id="sat-next" onclick="satAdvance(false)">Skip</button>
+            </div>
+            <p class="sat-hint">Keys: A–E to choose · Enter for next</p>
+          </div>
+
+          <!-- Results -->
+          <div id="sat-results" class="hidden"></div>
+        </div>
+
+        <!-- WORD SMART / IBA QUIZZES -->
+        <div id="vocab-quiz-panel">
         <div class="quiz-search-wrapper">
           <div class="field">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -2722,6 +3019,7 @@
         </div>
 
         <div id="quiz-loading" class="no-results">Loading quiz data...</div>
+        </div>
       </div>
     </div>
 
@@ -2742,7 +3040,6 @@
         csvData = results.data;
         buildWordIndex();
         buildGangIndex();
-        if (window.onGangsReady) window.onGangsReady(); // refresh "By meaning" flashcards if open
       }
     });
 
@@ -2793,13 +3090,8 @@
         return wholeWordRegex.test(wordsContent) || wholeWordRegex.test(groupContent);
       });
 
-      // Gangs named after the query ("praise") come before gangs that only mention it
-      matchingGroups.sort((a, b) =>
-        (wholeWordRegex.test(b['Group Meaning & Context'] || '') ? 1 : 0)
-        - (wholeWordRegex.test(a['Group Meaning & Context'] || '') ? 1 : 0));
-
       if (matchingGroups.length === 0) {
-        resultsContainer.innerHTML = renderDidYouMean(query, getSpellingSuggestions(query), true);
+        resultsContainer.innerHTML = '<div class="no-results">No matching words or groups found.</div>';
         return;
       }
 
@@ -2825,12 +3117,6 @@
       });
 
       let finalHtml = '';
-
-      // Not an exact word, but one letter away from one? Offer it above the results.
-      if (exactMainMatches.length === 0) {
-        const close = getSpellingSuggestions(query).filter(s => s.d <= 1);
-        if (close.length) finalHtml += renderDidYouMean(query, close, false);
-      }
 
       // 2. RENDER THE SINGLE MAIN WORD CARD AT THE VERY TOP FIRST
       if (exactMainMatches.length > 0) {
@@ -2859,11 +3145,8 @@
         finalHtml += `
           <div class="group-card">
             <div class="group-header">
-              <div class="group-head-text">
-                <div class="group-num">Vocab Gang ${groupNo}</div>
-                <div class="group-title">${highlightedGroupMeaning}</div>
-              </div>
-              <button class="group-study" data-gang="${acEscape(String(groupNo))}" onclick="studyGang(this.dataset.gang)" aria-label="Study Vocab Gang ${acEscape(String(groupNo))} as flashcards"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="14" height="14" rx="2.5"/><path d="M7 3h11.5A2.5 2.5 0 0 1 21 5.5V17"/></svg><span>Flashcards</span></button>
+              <div class="group-num">Vocab Gang ${groupNo}</div>
+              <div class="group-title">${highlightedGroupMeaning}</div>
             </div>
             <div class="word-list">
         `;
@@ -2954,76 +3237,6 @@
       });
     }
 
-    // ==========================================================================
-    // "DID YOU MEAN…?" — spelling suggestions for typos
-    // ==========================================================================
-    // Edit distance where a swapped pair of letters counts as one edit ("mednacious").
-    // Stops early once the distance is already over the limit.
-    function editDistance(a, b, limit) {
-      if (Math.abs(a.length - b.length) > limit) return limit + 1;
-      let prev2 = null;
-      let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
-      for (let i = 1; i <= a.length; i++) {
-        const cur = [i];
-        let rowMin = i;
-        for (let j = 1; j <= b.length; j++) {
-          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-          let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
-          if (prev2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
-            v = Math.min(v, prev2[j - 2] + 1);
-          }
-          cur.push(v);
-          if (v < rowMin) rowMin = v;
-        }
-        if (rowMin > limit) return limit + 1;
-        prev2 = prev;
-        prev = cur;
-      }
-      return prev[b.length];
-    }
-
-    // How many mistakes to forgive: 1 for short words, 2 for medium, 3 for long
-    function typoLimit(length) {
-      return length <= 4 ? 1 : length <= 8 ? 2 : 3;
-    }
-
-    function getSpellingSuggestions(query, max = 4) {
-      const q = query.trim().toLowerCase();
-      if (q.length < 3) return [];
-      const limit = typoLimit(q.length);
-      const hits = [];
-      for (const item of wordIndex) {
-        if (item.lower === q) return []; // it's a real word: nothing to suggest
-        const d = editDistance(q, item.lower, limit);
-        if (d <= limit) hits.push({ item, d });
-      }
-      hits.sort((x, y) => x.d - y.d
-        || (y.item.lower[0] === q[0]) - (x.item.lower[0] === q[0])
-        || Math.abs(x.item.lower.length - q.length) - Math.abs(y.item.lower.length - q.length)
-        || x.item.lower.localeCompare(y.item.lower));
-      return hits.slice(0, max);
-    }
-
-    function renderDidYouMean(query, suggestions, noResults) {
-      const chips = suggestions.map(s =>
-        `<button class="dym-chip" data-word="${acEscape(s.item.word)}" onclick="searchSuggested(this.dataset.word)">${acEscape(s.item.word)}</button>`
-      ).join('');
-      if (!noResults) return `<div class="dym-inline"><span>Did you mean</span>${chips}</div>`;
-      return `
-        <div class="dym-empty">
-          <div class="dym-title">No results for “${acEscape(query)}”</div>
-          ${suggestions.length
-            ? `<div class="dym-label">Did you mean</div><div class="dym-chips">${chips}</div>`
-            : '<p class="dym-hint">Check the spelling, or type the first few letters to see suggestions.</p>'}
-        </div>`;
-    }
-
-    function searchSuggested(word) {
-      document.getElementById('search').value = word;
-      searchWord();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
     // Words that START with the query come first, then words that merely CONTAIN it
     function getSuggestions(query, limit = 8) {
       const q = query.toLowerCase();
@@ -3050,21 +3263,16 @@
       if (!query || wordIndex.length === 0) return closeSuggestions();
 
       acItems = getSuggestions(query);
-      // No match while typing? Offer close spellings instead ("mendacous" -> "mendacious")
-      if (acItems.length === 0 && query.length >= 4) {
-        acItems = getSpellingSuggestions(query, 5).map(s => s.item);
-      }
       if (acItems.length === 0) return closeSuggestions();
 
       const q = query.toLowerCase();
       list.innerHTML = acItems.map((item, i) => {
         const pos = item.lower.indexOf(q);
         const w = item.word;
-        const wordHtml = pos < 0
-          ? acEscape(w) // spelling suggestion: nothing to underline
-          : acEscape(w.slice(0, pos)) +
-            '<span class="ac-match">' + acEscape(w.slice(pos, pos + q.length)) + '</span>' +
-            acEscape(w.slice(pos + q.length));
+        const wordHtml =
+          acEscape(w.slice(0, pos)) +
+          '<span class="ac-match">' + acEscape(w.slice(pos, pos + q.length)) + '</span>' +
+          acEscape(w.slice(pos + q.length));
         return `
           <li class="autocomplete-item" role="option" id="ac-item-${i}" data-index="${i}">
             <span class="ac-word">${wordHtml}</span>
@@ -3159,7 +3367,6 @@
     const ICON_STOP = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" stroke="none"/></svg>';
     const ICON_PLAY = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></svg>';
     const ICON_PAUSE = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/></svg>';
-    const ICON_CHEV_R = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
     const ICON_CHECK = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
 
     // Tab Navigation Switcher
@@ -3203,7 +3410,7 @@
         if (!response.ok) throw new Error('Could not load word_smart_quizzes.json');
         allQuizzes = await response.json();
         
-        populateQuizSelector(allQuizzes);
+        populateQuizSelector(sourceQuizzes());
         loadingEl.classList.add('hidden');
 
         buildFlashcardGroups();
@@ -3236,11 +3443,11 @@
       const query = document.getElementById('quiz-search-input').value.trim().toLowerCase();
       
       if (!query) {
-        populateQuizSelector(allQuizzes);
+        populateQuizSelector(sourceQuizzes());
         return;
       }
 
-      const filtered = allQuizzes.filter(q => 
+      const filtered = sourceQuizzes().filter(q => 
         (q.quiz_title && q.quiz_title.toLowerCase().includes(query)) ||
         (q.quiz_id && q.quiz_id.toLowerCase().includes(query))
       );
@@ -3521,109 +3728,7 @@
       }).filter(g => g.words.length > 0);
     }
 
-    // ---- Browse by quiz or by meaning (Vocab Gangs) ----
-    let fcBrowseMode = 'quiz';
-    let fcDisplayMap = new Map();
-
-    // "laud" -> "Laud", the spelling used in gangs.csv
-    function displayWord(lower) {
-      if (fcDisplayMap.size !== wordIndex.length) {
-        fcDisplayMap = new Map(wordIndex.map(item => [item.lower, item.word]));
-      }
-      return fcDisplayMap.get(lower) || lower;
-    }
-
-    function setBrowseMode(mode) {
-      fcBrowseMode = mode;
-      ['quiz', 'gang'].forEach(m => {
-        const btn = document.getElementById(`fc-mode-${m}`);
-        btn.classList.toggle('active', m === mode);
-        btn.setAttribute('aria-selected', String(m === mode));
-      });
-      const filter = document.getElementById('fc-filter');
-      filter.value = '';
-      filter.placeholder = mode === 'quiz' ? 'Filter groups, e.g. IBA 05' : 'Search meanings or words, e.g. praise';
-      renderFlashcardGroups();
-    }
-
-    // Called by the search script once gangs.csv has loaded
-    window.onGangsReady = () => {
-      if (fcBrowseMode === 'gang') renderFlashcardGroups();
-    };
-
-    function renderGangGroups() {
-      const container = document.getElementById('fc-groups');
-      if (gangList.length === 0) {
-        container.innerHTML = '<div class="no-results">Loading Vocab Gangs...</div>';
-        return;
-      }
-
-      const tokens = document.getElementById('fc-filter').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-      const rows = [];
-      gangList.forEach((g, idx) => {
-        const title = g.meaning.toLowerCase();
-        let matchedWord = null;
-        let rank = 0; // 0: matched by its title or number, 1: by a word starting with it, 2: by a word containing it
-        const ok = tokens.every(t => {
-          if (title.includes(t) || String(g.no) === t) return true;
-          const starts = g.words.find(x => x.startsWith(t));
-          const w = starts || g.words.find(x => x.includes(t));
-          if (w && !matchedWord) matchedWord = w;
-          if (w) rank = Math.max(rank, starts ? 1 : 2);
-          return !!w;
-        });
-        if (ok) rows.push({ g, idx, matchedWord: rank > 0 ? matchedWord : null, rank });
-      });
-      rows.sort((a, b) => a.rank - b.rank); // stable: keeps gang order within each rank
-
-      if (rows.length === 0) {
-        container.innerHTML = '<div class="no-results">No Vocab Gangs match your search.</div>';
-        return;
-      }
-
-      container.innerHTML = `
-        <div class="fc-section-head fc-gang-head">
-          <h2 class="fc-section-title">Vocab Gangs</h2>
-          <span class="fc-section-count">${rows.length} ${rows.length === 1 ? 'gang' : 'gangs'}</span>
-        </div>
-        <div class="fc-gang-list">${rows.map(({ g, idx, matchedWord }) => {
-          const extra = g.words.length > 3 ? ` and ${g.words.length - 3} more` : '';
-          const meta = matchedWord
-            ? `Includes <strong>${escapeHtml(displayWord(matchedWord))}</strong>, ${g.words.length} words`
-            : escapeHtml(g.words.slice(0, 3).map(displayWord).join(', ')) + extra;
-          return `
-            <button class="fc-gang-row" onclick="openGangDeck(${idx})" aria-label="Vocab Gang ${escapeHtml(String(g.no))}: ${escapeHtml(g.meaning)}, ${g.words.length} words">
-              <span class="fc-gang-num">${escapeHtml(String(g.no))}</span>
-              <span class="fc-gang-text">
-                <span class="fc-gang-title">${escapeHtml(g.meaning)}</span>
-                <span class="fc-gang-meta">${meta}</span>
-              </span>
-              ${ICON_CHEV_R}
-            </button>`;
-        }).join('')}</div>`;
-    }
-
-    function openGangDeck(idx) {
-      const g = gangList[idx];
-      if (!g) return;
-      openDeckWith({
-        title: `Vocab Gang ${g.no}: ${g.meaning}`,
-        category: 'gang',
-        words: g.words.map(displayWord)
-      });
-    }
-
-    // From a Vocab Gang in Search straight to its flashcards
-    function studyGang(no) {
-      const idx = gangList.findIndex(g => String(g.no) === String(no));
-      if (idx < 0) return;
-      switchMainTab('cards');
-      setBrowseMode('gang');
-      openGangDeck(idx);
-    }
-
     function renderFlashcardGroups() {
-      if (fcBrowseMode === 'gang') return renderGangGroups();
       const container = document.getElementById('fc-groups');
       const tokens = document.getElementById('fc-filter').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
       const visible = fcGroups.filter(g => tokens.every(t => g.title.toLowerCase().includes(t)));
@@ -3674,12 +3779,8 @@
     }
 
     function openDeck(groupIndex) {
-      openDeckWith(fcGroups[groupIndex]);
-    }
-
-    function openDeckWith(group) {
       stopListening();
-      fcCurrentGroup = group;
+      fcCurrentGroup = fcGroups[groupIndex];
       if (!fcCurrentGroup) return;
       fcShuffled = false;
       fcOrder = fcCurrentGroup.words.slice();
@@ -4717,5 +4818,507 @@
 
     document.addEventListener('DOMContentLoaded', initQuizEngine);
   </script>
+  <script>
+    // ==========================================================================
+    // QUIZ SOURCE (Word Smart | IBA | SAT)
+    // ==========================================================================
+    let quizSource = 'ws';
+
+    function quizCategory(q) {
+      const title = q.quiz_title || '';
+      const section = q.section || '';
+      return (/\bIBA\b/i.test(title) || /\bIBA\b/i.test(section)) ? 'iba' : 'ws';
+    }
+
+    // The quizzes that belong to the active source tab
+    function sourceQuizzes() {
+      return allQuizzes.filter(q => quizCategory(q) === quizSource);
+    }
+
+    function switchQuizSource(src) {
+      quizSource = src;
+      ['ws', 'iba', 'sat'].forEach(s => {
+        const btn = document.getElementById(`src-btn-${s}`);
+        btn.classList.toggle('active', s === src);
+        btn.setAttribute('aria-selected', s === src ? 'true' : 'false');
+      });
+
+      const isSat = src === 'sat';
+      document.getElementById('sat-panel').classList.toggle('hidden', !isSat);
+      document.getElementById('vocab-quiz-panel').classList.toggle('hidden', isSat);
+
+      if (isSat) {
+        ensureSatData();
+        return;
+      }
+
+      // Word Smart / IBA: reset the picker to this source's quizzes
+      document.getElementById('quiz-search-input').value = '';
+      document.getElementById('quiz-search-input').placeholder = src === 'iba'
+        ? 'Type an IBA quiz title or number'
+        : 'Type a quiz title or number, e.g. 62';
+      if (allQuizzes.length) populateQuizSelector(sourceQuizzes());
+      const sel = document.getElementById('quiz-selector');
+      if (currentQuiz && quizCategory(currentQuiz) === src) {
+        sel.value = allQuizzes.indexOf(currentQuiz);
+      } else {
+        clearInterval(countdownInterval);
+        currentQuiz = null;
+        sel.value = '';
+        document.getElementById('quiz-display').classList.add('hidden');
+      }
+    }
+
+    // ==========================================================================
+    // SAT PRACTICE — CrackSAT Sentence Completion, Improving Sentences, Sentence Errors
+    // ==========================================================================
+    const SAT_SECONDS = 30;
+    const SAT_ROUND = 10;
+    const SAT_LETTERS = ['A', 'B', 'C', 'D', 'E'];
+    const SAT_BEST_KEY = 'vo-sat-best-v1';
+
+    let satData = null;          // { sections, questions }
+    let satTests = {};           // section -> Map(testNo -> [questions])
+    let satLoading = null;
+    let satSection = 'sc';
+    let satMode = 'test';        // 'test' | 'quick'
+    let satQs = [];              // questions in the current run
+    let satAnswers = [];         // [{ choice: 'A'..'E' | null, timedOut: bool, secs }]
+    let satIdx = 0;
+    let satTimeLeft = SAT_SECONDS;
+    let satTimer = null;
+    let satRunLabel = '';
+    let satRunKey = null;        // best-score key for full tests
+    let satFilter = 'all';
+    let satVocab = null;         // Set of lowercase vocab words (for look-up chips)
+
+    function ensureSatData() {
+      if (satData) return Promise.resolve(satData);
+      if (satLoading) return satLoading;
+
+      const loadingEl = document.getElementById('sat-loading');
+      loadingEl.textContent = 'Loading SAT questions...';
+      loadingEl.classList.remove('hidden');
+      document.getElementById('sat-start-btn').disabled = true;
+
+      satLoading = fetch('sat_questions.json')
+        .then(r => {
+          if (!r.ok) throw new Error('Could not load sat_questions.json');
+          return r.json();
+        })
+        .then(d => {
+          satData = d;
+          satTests = {};
+          d.questions.forEach(q => {
+            if (!satTests[q.s]) satTests[q.s] = new Map();
+            const m = satTests[q.s];
+            if (!m.has(q.t)) m.set(q.t, []);
+            m.get(q.t).push(q);
+          });
+          Object.values(satTests).forEach(m => m.forEach(list => list.sort((a, b) => a.n - b.n)));
+          loadingEl.classList.add('hidden');
+          document.getElementById('sat-start-btn').disabled = false;
+          renderSatSetup();
+          return d;
+        })
+        .catch(err => {
+          console.error(err);
+          satLoading = null;
+          loadingEl.textContent = 'Failed to load SAT questions. Make sure sat_questions.json is in the same folder as index.html.';
+        });
+      return satLoading;
+    }
+
+    // ---------- best scores (per full test, kept in this browser only) ----------
+    function satLoadBest() {
+      try { return JSON.parse(localStorage.getItem(SAT_BEST_KEY)) || {}; } catch (e) { return {}; }
+    }
+
+    function satSaveBest(key, score, total) {
+      try {
+        const all = satLoadBest();
+        if (!all[key] || score > all[key].s) {
+          all[key] = { s: score, n: total };
+          localStorage.setItem(SAT_BEST_KEY, JSON.stringify(all));
+        }
+      } catch (e) { /* storage unavailable: ignore */ }
+    }
+
+    // ---------- setup ----------
+    function selectSatSection(sec) {
+      satSection = sec;
+      renderSatSetup();
+    }
+
+    function selectSatMode(mode) {
+      satMode = mode;
+      renderSatSetup();
+    }
+
+    function satTestChanged() {
+      renderSatInfo();
+    }
+
+    function renderSatSetup() {
+      document.querySelectorAll('#sat-sections .pr-mode').forEach(btn => {
+        const on = btn.dataset.sec === satSection;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      document.getElementById('sat-mode-test').classList.toggle('active', satMode === 'test');
+      document.getElementById('sat-mode-quick').classList.toggle('active', satMode === 'quick');
+      if (!satData) return;
+
+      document.querySelectorAll('.sat-sec-meta').forEach(el => {
+        const m = satTests[el.dataset.meta];
+        const n = m ? Array.from(m.values()).reduce((s, l) => s + l.length, 0) : 0;
+        el.textContent = m ? `${m.size} tests · ${n} questions` : '';
+      });
+
+      document.getElementById('sat-test-picker').classList.toggle('hidden', satMode !== 'test');
+
+      const sel = document.getElementById('sat-test-select');
+      const prev = sel.dataset.sec === satSection ? sel.value : '';
+      const best = satLoadBest();
+      const name = satData.sections[satSection].name;
+      sel.innerHTML = '';
+      Array.from(satTests[satSection].keys()).sort((a, b) => a - b).forEach(t => {
+        const qs = satTests[satSection].get(t);
+        const b = best[`${satSection}-${t}`];
+        const opt = document.createElement('option');
+        opt.value = t;
+        opt.textContent = `${name} · Test ${t} (${qs.length} questions)` + (b ? ` · best ${b.s}/${b.n}` : '');
+        sel.appendChild(opt);
+      });
+      sel.dataset.sec = satSection;
+      if (prev && sel.querySelector(`option[value="${prev}"]`)) sel.value = prev;
+      renderSatInfo();
+    }
+
+    function renderSatInfo() {
+      if (!satData) return;
+      const info = document.getElementById('sat-info');
+      const m = satTests[satSection];
+      let n, extra = '';
+      if (satMode === 'test') {
+        const t = parseInt(document.getElementById('sat-test-select').value, 10);
+        n = (m.get(t) || []).length;
+        const b = satLoadBest()[`${satSection}-${t}`];
+        if (b) extra = `<span class="sat-best">Your best: ${b.s} / ${b.n}</span>`;
+      } else {
+        n = SAT_ROUND;
+        extra = `<span>Random questions from all ${m.size} tests</span>`;
+      }
+      info.innerHTML = `<span><strong>${n}</strong> questions</span>
+        <span><strong>30 sec</strong> each (${formatTime(n * SAT_SECONDS)} total)</span>${extra}`;
+    }
+
+    // ---------- run ----------
+    function satShowView(id) {
+      ['sat-setup', 'sat-play', 'sat-results'].forEach(v =>
+        document.getElementById(v).classList.toggle('hidden', v !== id));
+    }
+
+    function startSat(opts) {
+      if (!satData) return;
+      const m = satTests[satSection];
+      const secName = satData.sections[satSection].name;
+
+      if (opts && opts.retake) {
+        // keep satQs / labels, just reset answers
+      } else if (satMode === 'test') {
+        const t = parseInt(document.getElementById('sat-test-select').value, 10);
+        satQs = (m.get(t) || []).slice();
+        satRunLabel = `${secName} · Test ${t}`;
+        satRunKey = `${satSection}-${t}`;
+      } else {
+        const pool = [];
+        m.forEach(list => list.forEach(q => pool.push(q)));
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        satQs = pool.slice(0, SAT_ROUND);
+        satRunLabel = `${secName} · Quick round`;
+        satRunKey = null;
+      }
+      if (!satQs.length) return;
+
+      satAnswers = satQs.map(() => ({ choice: null, timedOut: false, secs: 0 }));
+      satIdx = 0;
+      satShowView('sat-play');
+      renderSatQuestion();
+      clearInterval(satTimer);
+      satTimer = setInterval(satTick, 1000);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function satQuestionHtml(q) {
+      let html = escapeHtml(q.q);
+      if (q.s === 'se') {
+        html = html.replace(/\[([^\]]*)\]\(([A-E])\)/g, '<span class="sat-ul">$1<sub>$2</sub></span>');
+      } else if (q.s === 'is') {
+        html = html.replace(/\[([^\]]*)\]/g, '<span class="sat-ul">$1</span>');
+      } else {
+        html = html.replace(/_{2,}|-{3,}/g, '<span class="sat-blank" aria-label="blank"></span>');
+      }
+      return html;
+    }
+
+    function satOptionText(q, i) {
+      return q.o[i] || (q.s === 'se' && i === 4 ? 'No error' : '');
+    }
+
+    function renderSatDots() {
+      document.getElementById('sat-dots').innerHTML = satQs.map((_, i) => {
+        const a = satAnswers[i];
+        let cls = 'fc-dot';
+        if (i === satIdx) cls += ' current';
+        else if (i < satIdx) cls += a.choice ? ' done' : ' skipped';
+        return `<span class="${cls}"></span>`;
+      }).join('');
+    }
+
+    function renderSatQuestion() {
+      const q = satQs[satIdx];
+      const sec = satData.sections[q.s];
+      satTimeLeft = SAT_SECONDS;
+
+      document.getElementById('sat-counter').textContent = `${satIdx + 1} / ${satQs.length}`;
+      document.getElementById('sat-q-label').textContent = satMode === 'quick'
+        ? `${sec.name} · from Test ${q.t}`
+        : satRunLabel;
+      document.getElementById('sat-instructions').textContent = sec.instructions;
+      document.getElementById('sat-q').innerHTML = satQuestionHtml(q);
+
+      const card = document.getElementById('sat-q-card');
+      card.classList.remove('pr-in');
+      void card.offsetWidth;
+      card.classList.add('pr-in');
+
+      const opts = document.getElementById('sat-options');
+      opts.classList.toggle('is-long', q.s === 'is');
+      opts.innerHTML = SAT_LETTERS.map((L, i) => `
+        <button class="pr-option" data-letter="${L}" onclick="satSelect('${L}')">
+          <span class="pr-key">${L}</span><span>${escapeHtml(satOptionText(q, i))}</span>
+        </button>`).join('');
+
+      renderSatDots();
+      satRefreshChoice();
+      const fill = document.getElementById('sat-timer-fill');
+      fill.classList.add('no-anim');
+      satUpdateClock();
+      void fill.offsetWidth;
+      fill.classList.remove('no-anim');
+    }
+
+    function satRefreshChoice() {
+      const a = satAnswers[satIdx];
+      document.querySelectorAll('#sat-options .pr-option').forEach(btn =>
+        btn.classList.toggle('selected', btn.dataset.letter === a.choice));
+      const last = satIdx === satQs.length - 1;
+      document.getElementById('sat-next').textContent = last
+        ? 'Submit test'
+        : (a.choice ? 'Next question' : 'Skip');
+    }
+
+    function satSelect(letter) {
+      const a = satAnswers[satIdx];
+      a.choice = letter;
+      satRefreshChoice();
+    }
+
+    function satUpdateClock() {
+      const t = Math.max(0, satTimeLeft);
+      document.getElementById('sat-timer-clock').textContent = formatTime(t);
+      const bar = document.getElementById('sat-timer-bar');
+      bar.classList.toggle('warn', t <= 10 && t > 5);
+      bar.classList.toggle('danger', t <= 5);
+      document.getElementById('sat-timer-fill').style.width = `${(t / SAT_SECONDS) * 100}%`;
+    }
+
+    // The clock only runs while the SAT question is actually on screen
+    function satIsVisible() {
+      return !document.hidden
+        && document.getElementById('quiz-app-tab').classList.contains('active')
+        && !document.getElementById('sat-panel').classList.contains('hidden')
+        && !document.getElementById('sat-play').classList.contains('hidden');
+    }
+
+    function satTick() {
+      if (!satIsVisible()) return;
+      satTimeLeft--;
+      satAnswers[satIdx].secs++;
+      satUpdateClock();
+      if (satTimeLeft <= 0) satAdvance(true);
+    }
+
+    function satAdvance(timedOut) {
+      const a = satAnswers[satIdx];
+      if (timedOut && !a.choice) a.timedOut = true;
+      if (satIdx >= satQs.length - 1) {
+        finishSat(false);
+        return;
+      }
+      satIdx++;
+      renderSatQuestion();
+    }
+
+    function finishSat(early) {
+      clearInterval(satTimer);
+      satTimer = null;
+      const total = satQs.length;
+      const score = satQs.reduce((s, q, i) => s + (satAnswers[i].choice === q.a ? 1 : 0), 0);
+      const unanswered = satAnswers.filter(a => !a.choice).length;
+      if (satRunKey) satSaveBest(satRunKey, score, total);
+      satFilter = score === total ? 'all' : 'wrong';
+      renderSatResults(score, total, unanswered, early);
+      satShowView('sat-results');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ---------- results & review ----------
+    function satVocabWords(q) {
+      if (q.s !== 'sc') return [];
+      if (!satVocab) {
+        try {
+          if (!wordIndex.length) return [];
+          satVocab = new Map(wordIndex.map(w => [w.lower, w.word]));
+        } catch (e) {
+          return [];   // word list not available
+        }
+      }
+      const words = new Set();
+      q.o.forEach(opt => opt.split(/[^A-Za-zÀ-ɏ'-]+/).forEach(w => {
+        const hit = satVocab.get(w.toLowerCase());
+        if (hit && w.length > 3) words.add(hit);
+      }));
+      return Array.from(words);
+    }
+
+    function satReviewItem(q, i) {
+      const a = satAnswers[i];
+      const right = a.choice === q.a;
+      const state = right ? 'is-right' : (a.choice ? 'is-wrong' : 'is-skipped');
+      const status = right ? 'Correct'
+        : a.choice ? `Incorrect, you chose ${a.choice}`
+        : (a.timedOut ? 'Time ran out' : 'Skipped');
+
+      const opts = SAT_LETTERS.map((L, k) => {
+        let cls = '', tag = '';
+        if (L === q.a) { cls = 'correct'; tag = 'Correct answer'; }
+        else if (L === a.choice) { cls = 'chosen'; tag = 'Your answer'; }
+        return `<li class="${cls}"><span class="pr-key">${L}</span><span>${escapeHtml(satOptionText(q, k))}</span>${tag ? `<span class="sat-tag">${tag}</span>` : ''}</li>`;
+      }).join('');
+
+      const paras = String(q.x || '').split(/\n+/).filter(Boolean)
+        .map(p => `<p>${escapeHtml(p)}</p>`).join('');
+      const corrected = q.c ? `<p class="sat-corrected">Corrected sentence: <em>${escapeHtml(q.c)}</em></p>` : '';
+      const skill = q.sk ? `<div class="sat-skill">Skill: ${escapeHtml(q.sk)}</div>` : '';
+
+      const why = SAT_LETTERS.filter(L => L !== q.a && q.w && q.w[L]).map(L =>
+        `<li><span class="pr-key${L === a.choice ? ' chosen' : ''}">${L}</span><span>${escapeHtml(q.w[L])}</span></li>`).join('');
+
+      const vocab = satVocabWords(q);
+      const lookup = vocab.length
+        ? `<div class="sat-lookup">Look up in Vocab Gangs: ${vocab.map(w =>
+            `<button class="pr-review-word" data-word="${escapeHtml(w)}" onclick="lookupWordFromBank(this.dataset.word)">${escapeHtml(w)}</button>`).join('')}</div>`
+        : '';
+
+      return `
+        <div class="sat-review-item ${state}" data-state="${state}">
+          <div class="sat-review-head">
+            <span class="q-number">${i + 1}</span>
+            <span class="sat-status">${status}</span>
+          </div>
+          <div class="sat-q">${satQuestionHtml(q)}</div>
+          <ul class="sat-opt-list">${opts}</ul>
+          <div class="sat-explain">
+            <div class="sat-explain-title">Why ${q.a} is correct</div>
+            ${paras}${corrected}${skill}
+          </div>
+          ${why ? `<details class="sat-why"${right ? '' : ' open'}>
+            <summary>Why the other choices are wrong</summary>
+            <ul>${why}</ul>
+          </details>` : ''}
+          ${lookup}
+        </div>`;
+    }
+
+    function renderSatResults(score, total, unanswered, early) {
+      const pct = Math.round((score / total) * 100) || 0;
+      const message = pct >= 80 ? 'Excellent work.'
+        : pct >= 50 ? 'Good effort. Review the explanations below.'
+        : 'Read through the explanations below, then try again.';
+      const wrong = total - score;
+      const nextT = satMode === 'test' && satRunKey
+        ? parseInt(satRunKey.split('-')[1], 10) + 1 : null;
+      const hasNext = nextT && satTests[satSection].has(nextT);
+
+      document.getElementById('sat-results').innerHTML = `
+        <div class="score-summary-box">
+          ${early ? '<div class="score-alert">Ended early. Unseen questions count as skipped.</div><br>' : ''}
+          <div class="score-summary-title">${escapeHtml(satRunLabel)}</div>
+          <div class="score-big">${score}<span> / ${total}</span></div>
+          <p class="score-message"><span class="score-pct">${pct}%</span> &nbsp;${message}</p>
+        </div>
+        <div class="pr-result-actions">
+          <button class="btn-action" onclick="${hasNext ? `satGoTest(${nextT})` : 'startSat()'}">${hasNext ? `Next: Test ${nextT}` : (satMode === 'quick' ? 'New round' : 'Retake test')}</button>
+          <button class="btn-action btn-secondary" onclick="satBackToSetup()">Change test</button>
+        </div>
+        <div class="sat-filter" role="group" aria-label="Filter review">
+          <button class="fc-chip${satFilter === 'all' ? ' active' : ''}" data-f="all" onclick="satSetFilter('all')">All (${total})</button>
+          <button class="fc-chip${satFilter === 'wrong' ? ' active' : ''}" data-f="wrong" onclick="satSetFilter('wrong')">Missed (${wrong})</button>
+          ${hasNext ? '<button class="fc-chip" onclick="startSat({retake:true})">Retake this test</button>' : ''}
+        </div>
+        <div id="sat-review">${satQs.map(satReviewItem).join('')}</div>`;
+      satApplyFilter();
+    }
+
+    function satSetFilter(f) {
+      satFilter = f;
+      document.querySelectorAll('.sat-filter .fc-chip[data-f]').forEach(b =>
+        b.classList.toggle('active', b.dataset.f === f));
+      satApplyFilter();
+    }
+
+    function satApplyFilter() {
+      document.querySelectorAll('#sat-review .sat-review-item').forEach(el => {
+        el.classList.toggle('hidden', satFilter === 'wrong' && el.dataset.state === 'is-right');
+      });
+    }
+
+    function satGoTest(t) {
+      satMode = 'test';
+      renderSatSetup();
+      document.getElementById('sat-test-select').value = t;
+      startSat();
+    }
+
+    function satBackToSetup() {
+      clearInterval(satTimer);
+      satTimer = null;
+      renderSatSetup();
+      satShowView('sat-setup');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Keyboard: A–E (or 1–5) to choose, Enter for next
+    document.addEventListener('keydown', (e) => {
+      if (!satIsVisible()) return;
+      const tag = (e.target.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const k = e.key.toUpperCase();
+      if (SAT_LETTERS.includes(k)) { e.preventDefault(); satSelect(k); }
+      else if (/^[1-5]$/.test(e.key)) { e.preventDefault(); satSelect(SAT_LETTERS[parseInt(e.key, 10) - 1]); }
+      else if (e.key === 'Enter') {
+        if (e.target.id === 'sat-next') return;       // the button's own click advances
+        e.preventDefault();
+        satAdvance(false);
+      }
+    });
+  </script>
+
 </body>
 </html>
