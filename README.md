@@ -70,10 +70,11 @@ Inside the **Quizzes** tab, switch between **Word Smart | IBA | SAT**. The SAT t
 | Sentence Errors | 29 | 365 | Find the underlined part that contains an error |
 
 * Take an **original full test** or a **quick round** of 10 random questions.
-* **One question at a time, 30 seconds each** — when the clock runs out, the test moves on automatically.
+* **One question at a time, 45 seconds each** — when the clock runs out, the test moves on automatically.
 * After submitting you see your score, the **correct answer, a full explanation, and why every wrong choice is wrong**, plus a "Missed only" filter.
 * Sentence Completion answers that exist in the Vocab Gangs can be tapped to open them in Search.
 * Your best score for each test is remembered in your browser.
+* **Download any test as a PDF** — the questions first, then an answer key with full explanations and why every wrong choice is wrong. After a test you can also download a PDF that marks your own answers.
 
 ---
 
@@ -107,6 +108,7 @@ Inside the **Quizzes** tab, switch between **Word Smart | IBA | SAT**. The SAT t
 ├── gangs.csv               # Word groups and meanings
 ├── word_smart_quizzes.json # Quiz database (Word Smart + IBA)
 ├── sat_questions.json      # SAT practice questions (loaded only when the SAT tab is opened)
-└── landing-hero.png        # Landing page image
+├── landing-hero.png        # Landing page image
+└── logo.svg                # App logo (also built into index.html as the favicon)
 
 📚 Learn from the book. 🔍 Revise with Vocab Odyssey. 🎯 Master vocabulary through practice.
