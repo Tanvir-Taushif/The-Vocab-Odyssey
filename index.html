@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0c1122" media="(prefers-color-scheme: dark)">
   <title>Vocab Odyssey</title>
+  <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E %3Cdefs%3E %3ClinearGradient id="vo-bg" x1="0" y1="0" x2="0" y2="1"%3E %3Cstop offset="0" stop-color="#1e2858"/%3E %3Cstop offset="1" stop-color="#0b0d19"/%3E %3C/linearGradient%3E %3ClinearGradient id="vo-gold" x1="0" y1="0" x2="0" y2="1"%3E %3Cstop offset="0" stop-color="#ffdc7d"/%3E %3Cstop offset="1" stop-color="#e3a92b"/%3E %3C/linearGradient%3E %3C/defs%3E %3Crect width="64" height="64" rx="15" fill="url%28#vo-bg%29"/%3E %3Cpath d="M30.6 35.5 L7.5 24 L14.5 41.5 L30.6 56 Z" fill="#b9c3f7"/%3E %3Cpath d="M33.4 35.5 L56.5 24 L49.5 41.5 L33.4 56 Z" fill="#ffffff"/%3E %3Cpath d="M13 29.5 L26.5 36.2 M16.4 36.4 L26.5 41.5" stroke="#6f7fe8" stroke-width="2" stroke-linecap="round"/%3E %3Cpath d="M51 29.5 L37.5 36.2 M47.6 36.4 L37.5 41.5" stroke="#3346c9" stroke-width="2" stroke-linecap="round" opacity=".5"/%3E %3Cpath d="M32 5 C33.1 11.6 34.4 12.9 41 14 C34.4 15.1 33.1 16.4 32 23 C30.9 16.4 29.6 15.1 23 14 C29.6 12.9 30.9 11.6 32 5 Z" fill="url%28#vo-gold%29"/%3E %3C/svg%3E'>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&display=swap" rel="stylesheet">
@@ -167,10 +168,9 @@
     }
 
     .brand-mark {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 9px;
-      background: var(--night);
       color: #f2c14e;
       display: grid;
       place-items: center;
@@ -179,6 +179,12 @@
     .brand-mark .icon {
       width: 16px;
       height: 16px;
+    }
+
+    .brand-logo {
+      display: block;
+      width: 100%;
+      height: 100%;
     }
 
     .nav-container {
@@ -2631,7 +2637,24 @@
   <nav class="top-nav" aria-label="Main">
     <div class="nav-inner">
       <button class="brand" onclick="switchMainTab('home')">
-        <span class="brand-mark"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.2 6.8 7.1.2-5.7 4.3 2 6.8L12 16.5l-5.6 4.1 2-6.8-5.7-4.3 7.1-.2z" fill="currentColor" stroke="none"/></svg></span>
+        <span class="brand-mark"><svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">
+  <defs>
+    <linearGradient id="vo-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e2858"/>
+      <stop offset="1" stop-color="#0b0d19"/>
+    </linearGradient>
+    <linearGradient id="vo-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffdc7d"/>
+      <stop offset="1" stop-color="#e3a92b"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#vo-bg)"/>
+  <path d="M30.6 35.5 L7.5 24 L14.5 41.5 L30.6 56 Z" fill="#b9c3f7"/>
+  <path d="M33.4 35.5 L56.5 24 L49.5 41.5 L33.4 56 Z" fill="#ffffff"/>
+  <path d="M13 29.5 L26.5 36.2 M16.4 36.4 L26.5 41.5" stroke="#6f7fe8" stroke-width="2" stroke-linecap="round"/>
+  <path d="M51 29.5 L37.5 36.2 M47.6 36.4 L37.5 41.5" stroke="#3346c9" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+  <path d="M32 5 C33.1 11.6 34.4 12.9 41 14 C34.4 15.1 33.1 16.4 32 23 C30.9 16.4 29.6 15.1 23 14 C29.6 12.9 30.9 11.6 32 5 Z" fill="url(#vo-gold)"/>
+</svg></span>
         <span>Vocab Odyssey</span>
       </button>
       <div class="nav-container">
@@ -2872,7 +2895,7 @@
       <div class="quiz-container">
         <div class="header">
           <h1>Quizzes</h1>
-          <p>Word Smart, IBA and SAT practice, with 30 seconds per question.</p>
+          <p>Word Smart and IBA quizzes give 30 seconds per question; SAT gives 45.</p>
         </div>
 
         <!-- Source switcher: Word Smart | IBA | SAT -->
@@ -2919,11 +2942,14 @@
             </div>
 
             <div class="sat-info" id="sat-info"></div>
+            <div class="pdf-actions" id="sat-pdf-row">
+              <button class="fc-chip" onclick="downloadSatPdf('test', this)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span>Download test + explanations (PDF)</span></button>
+            </div>
 
             <div class="pr-start-row">
               <button class="btn-action" id="sat-start-btn" onclick="startSat()"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></svg><span>Start</span></button>
             </div>
-            <p class="pr-note">One question at a time, 30 seconds each. When the clock runs out, the test moves on. Answers, explanations and why each wrong choice is wrong appear after you submit.</p>
+            <p class="pr-note">One question at a time, 45 seconds each. When the clock runs out, the test moves on. Answers, explanations and why each wrong choice is wrong appear after you submit.</p>
             <p id="sat-loading" class="no-results hidden">Loading SAT questions...</p>
           </div>
 
@@ -2936,7 +2962,7 @@
             <div class="fc-dots" id="sat-dots" aria-hidden="true"></div>
             <div id="sat-timer-bar" class="timer-sticky">
               <span class="timer-label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Time for this question</span>
-              <span id="sat-timer-clock" class="sat-clock">00:30</span>
+              <span id="sat-timer-clock" class="sat-clock">00:45</span>
               <div class="timer-track"><div class="timer-fill" id="sat-timer-fill"></div></div>
             </div>
             <div style="height:14px"></div>
@@ -4872,7 +4898,7 @@
     // ==========================================================================
     // SAT PRACTICE — CrackSAT Sentence Completion, Improving Sentences, Sentence Errors
     // ==========================================================================
-    const SAT_SECONDS = 30;
+    const SAT_SECONDS = 45;
     const SAT_ROUND = 10;
     const SAT_LETTERS = ['A', 'B', 'C', 'D', 'E'];
     const SAT_BEST_KEY = 'vo-sat-best-v1';
@@ -4976,6 +5002,7 @@
       });
 
       document.getElementById('sat-test-picker').classList.toggle('hidden', satMode !== 'test');
+      document.getElementById('sat-pdf-row').classList.toggle('hidden', satMode !== 'test');
 
       const sel = document.getElementById('sat-test-select');
       const prev = sel.dataset.sec === satSection ? sel.value : '';
@@ -5010,7 +5037,7 @@
         extra = `<span>Random questions from all ${m.size} tests</span>`;
       }
       info.innerHTML = `<span><strong>${n}</strong> questions</span>
-        <span><strong>30 sec</strong> each (${formatTime(n * SAT_SECONDS)} total)</span>${extra}`;
+        <span><strong>${SAT_SECONDS} sec</strong> each (${formatTime(n * SAT_SECONDS)} total)</span>${extra}`;
     }
 
     // ---------- run ----------
@@ -5132,7 +5159,7 @@
       const t = Math.max(0, satTimeLeft);
       document.getElementById('sat-timer-clock').textContent = formatTime(t);
       const bar = document.getElementById('sat-timer-bar');
-      bar.classList.toggle('warn', t <= 10 && t > 5);
+      bar.classList.toggle('warn', t <= 15 && t > 5);
       bar.classList.toggle('danger', t <= 5);
       document.getElementById('sat-timer-fill').style.width = `${(t / SAT_SECONDS) * 100}%`;
     }
@@ -5270,6 +5297,7 @@
           <button class="fc-chip${satFilter === 'all' ? ' active' : ''}" data-f="all" onclick="satSetFilter('all')">All (${total})</button>
           <button class="fc-chip${satFilter === 'wrong' ? ' active' : ''}" data-f="wrong" onclick="satSetFilter('wrong')">Missed (${wrong})</button>
           ${hasNext ? '<button class="fc-chip" onclick="startSat({retake:true})">Retake this test</button>' : ''}
+          <button class="fc-chip" onclick="downloadSatPdf('results', this)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span>Download PDF with my answers</span></button>
         </div>
         <div id="sat-review">${satQs.map(satReviewItem).join('')}</div>`;
       satApplyFilter();
@@ -5301,6 +5329,350 @@
       renderSatSetup();
       satShowView('sat-setup');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================================================
+    // SAT PDF: the test, then answers & explanations (same structure as the review)
+    // ==========================================================================
+    // Draws the Vocab Odyssey mark (same shapes as the SVG logo) at x,y with the given size
+    function pdfDrawLogo(doc, x, y, size) {
+      const s = size / 64;
+      const P = (pts) => pts.map(([px, py]) => [x + px * s, y + py * s]);
+      const poly = (pts, rgb) => {
+        const p = P(pts);
+        doc.setFillColor(...rgb);
+        const rel = p.slice(1).map((pt, i) => [pt[0] - p[i][0], pt[1] - p[i][1]]);
+        doc.lines(rel, p[0][0], p[0][1], [1, 1], 'F', true);
+      };
+      doc.setFillColor(20, 26, 56);
+      doc.roundedRect(x, y, size, size, 15 * s, 15 * s, 'F');
+      poly([[30.6, 35.5], [7.5, 24], [14.5, 41.5], [30.6, 56]], [185, 195, 247]);
+      poly([[33.4, 35.5], [56.5, 24], [49.5, 41.5], [33.4, 56]], [255, 255, 255]);
+      // four-point star
+      poly([[32, 5], [34.2, 11.8], [41, 14], [34.2, 16.2], [32, 23], [29.8, 16.2], [23, 14], [29.8, 11.8]], [242, 193, 78]);
+    }
+
+    // Split a question into styled runs: underlined parts, letter labels, blanks
+    function satPdfRuns(q) {
+      const runs = [];
+      const push = (text, ul, sub) => runs.push({ text: pdfText(text), ul, sub });
+      const src = q.q;
+      let re;
+      if (q.s === 'se') re = /\[([^\]]*)\]\(([A-E])\)/g;
+      else if (q.s === 'is') re = /\[([^\]]*)\]/g;
+      else re = /_{2,}|-{3,}/g;
+      let last = 0, m;
+      while ((m = re.exec(src))) {
+        if (m.index > last) push(src.slice(last, m.index), false, null);
+        if (q.s === 'sc') runs.push({ blank: true });
+        else push(m[1], true, q.s === 'se' ? m[2] : null);
+        last = m.index + m[0].length;
+      }
+      if (last < src.length) push(src.slice(last), false, null);
+      return runs;
+    }
+
+    async function downloadSatPdf(which, btn) {
+      if (!satData) return;
+      let qs, title, answers = null;
+      if (which === 'results') {
+        qs = satQs;
+        title = satRunLabel;
+        answers = satAnswers;
+      } else {
+        const t = parseInt(document.getElementById('sat-test-select').value, 10);
+        qs = satTests[satSection].get(t) || [];
+        title = `${satData.sections[satSection].name} · Test ${t}`;
+      }
+      if (!qs.length) return;
+
+      const label = btn ? btn.querySelector('span') : null;
+      const original = label ? label.textContent : '';
+      if (btn) btn.disabled = true;
+      if (label) label.textContent = 'Preparing…';
+
+      try {
+        const JsPDF = await loadJsPdf();
+        const doc = new JsPDF({ unit: 'pt', format: 'a4' });
+        const W = doc.internal.pageSize.getWidth();
+        const H = doc.internal.pageSize.getHeight();
+        const M = 50;
+        const NAVY = [27, 35, 64], BODY = [45, 52, 78], MUTED = [110, 118, 145];
+        const LINE = [221, 226, 238], GOLD = [227, 169, 43], PRIMARY = [51, 70, 201];
+        const GREEN = [19, 138, 94], RED = [201, 56, 56], SOFT = [238, 241, 248];
+        const BOTTOM = H - 62;
+        const cleanTitle = pdfText(title);
+        let y = M;
+
+        const newPage = (cont) => {
+          doc.addPage();
+          y = M;
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(9);
+          doc.setTextColor(...MUTED);
+          doc.text(`${cleanTitle}${cont ? ' · ' + cont : ''}`, M, y);
+          y += 26;
+        };
+        const ensure = (h, cont) => { if (y + h > BOTTOM) newPage(cont); };
+
+        // Plain wrapped paragraph
+        const para = (text, font, style, size, color, x, maxW, lh, cont) => {
+          doc.setFont(font, style);
+          doc.setFontSize(size);
+          doc.setTextColor(...color);
+          const lines = doc.splitTextToSize(pdfText(text), maxW);
+          lines.forEach(line => {
+            ensure(lh, cont);
+            doc.text(line, x, y);
+            y += lh;
+          });
+        };
+
+        // Rich question text with underlines, letter labels and blanks
+        const rich = (q, x, maxW, size, cont) => {
+          const lh = size * 1.55;
+          doc.setFont('times', 'normal');
+          doc.setFontSize(size);
+          const space = doc.getTextWidth(' ');
+          // tokens: { w, ul, sub (on last word of a run), sameRun, spaceBefore } or { blank }
+          const tokens = [];
+          let spaceBefore = false;
+          satPdfRuns(q).forEach(r => {
+            if (r.blank) { tokens.push({ blank: true, spaceBefore }); spaceBefore = false; return; }
+            const pieces = r.text.split(/(\s+)/).filter(Boolean);
+            const lastWord = pieces.map(p => !/^\s+$/.test(p)).lastIndexOf(true);
+            let first = true;
+            pieces.forEach((p, k) => {
+              if (/^\s+$/.test(p)) { spaceBefore = true; return; }
+              tokens.push({ w: p, ul: r.ul, sub: (r.sub && k === lastWord) ? r.sub : null,
+                sameRun: !first && r.ul, spaceBefore });
+              first = false;
+              spaceBefore = false;
+            });
+          });
+          let cx = x;
+          ensure(lh, cont);
+          let lineStart = true;
+          tokens.forEach((t, idx) => {
+            const prev = tokens[idx - 1];
+            const subW = t.sub ? (doc.setFontSize(size * 0.62), doc.getTextWidth(t.sub) + 1.5) : 0;
+            doc.setFontSize(size);
+            const w = t.blank ? 54 : doc.getTextWidth(t.w);
+            const gap = lineStart ? 0 : (t.spaceBefore ? space : 0);
+            if (!lineStart && cx + gap + w + subW > x + maxW) {
+              y += lh;
+              ensure(lh, cont);
+              cx = x;
+              lineStart = true;
+            }
+            const g = lineStart ? 0 : gap;
+            if (t.blank) {
+              doc.setDrawColor(...PRIMARY);
+              doc.setLineWidth(1);
+              doc.line(cx + g, y + 1.5, cx + g + w, y + 1.5);
+            } else {
+              doc.setTextColor(...NAVY);
+              doc.text(t.w, cx + g, y);
+              if (t.ul) {
+                doc.setDrawColor(...PRIMARY);
+                doc.setLineWidth(0.9);
+                const ux = (t.sameRun && !lineStart) ? cx : cx + g;   // join underline across spaces
+                doc.line(ux, y + 2.2, cx + g + w, y + 2.2);
+              }
+              if (t.sub) {
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(size * 0.62);
+                doc.setTextColor(...PRIMARY);
+                doc.text(t.sub, cx + g + w + 1.5, y + 3);
+                doc.setFont('times', 'normal');
+                doc.setFontSize(size);
+              }
+            }
+            cx += g + w + subW;
+            lineStart = false;
+          });
+          y += lh;
+        };
+
+        const optionText = (q, i) => pdfText(q.o[i] || (q.s === 'se' && i === 4 ? 'No error' : ''));
+
+        // ---------- cover header ----------
+        pdfDrawLogo(doc, M, y - 12, 30);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(10);
+        doc.setTextColor(...GOLD);
+        doc.text('Vocab Odyssey', M + 40, y + 1);
+        doc.setFont('helvetica', 'normal');
+        doc.setTextColor(...MUTED);
+        doc.text('SAT Practice', M + 40, y + 13);
+        y += 46;
+        doc.setFont('times', 'bold');
+        doc.setFontSize(23);
+        doc.setTextColor(...NAVY);
+        doc.text(doc.splitTextToSize(cleanTitle, W - 2 * M), M, y);
+        y += 20;
+
+        let score = null;
+        if (answers) score = qs.reduce((s, q, i) => s + (answers[i].choice === q.a ? 1 : 0), 0);
+        para(`${qs.length} questions · ${SAT_SECONDS} seconds each (${formatTime(qs.length * SAT_SECONDS)})` +
+          (answers ? ` · Your score: ${score} / ${qs.length}` : ' · Answers and explanations follow the questions'),
+          'helvetica', 'normal', 10.5, MUTED, M, W - 2 * M, 14);
+        y += 2;
+        doc.setDrawColor(...GOLD);
+        doc.setLineWidth(2);
+        doc.line(M, y, W - M, y);
+        y += 22;
+
+        const secsUsed = new Set(qs.map(q => q.s));
+        secsUsed.forEach(s => {
+          para(`${satData.sections[s].name}: ${satData.sections[s].instructions}`, 'helvetica', 'italic', 9.5, MUTED, M, W - 2 * M, 13);
+        });
+        y += 10;
+
+        // ---------- Part 1: questions ----------
+        const numX = M, textX = M + 24, textW = W - M - textX;
+        qs.forEach((q, i) => {
+          ensure(70, 'Questions');
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(10);
+          doc.setTextColor(...PRIMARY);
+          doc.text(`${i + 1}.`, numX, y);
+          rich(q, textX, textW, 11.5, 'Questions');
+          y += 2;
+          if (q.s === 'se') {
+            // compact one-line choices
+            const line = ['A', 'B', 'C', 'D', 'E'].map((L, k) => `(${L}) ${optionText(q, k)}`).join('     ');
+            para(line, 'helvetica', 'normal', 9.5, BODY, textX, textW, 13, 'Questions');
+          } else {
+            ['A', 'B', 'C', 'D', 'E'].forEach((L, k) => {
+              doc.setFont('helvetica', 'bold');
+              doc.setFontSize(9.5);
+              doc.setTextColor(...MUTED);
+              ensure(13, 'Questions');
+              doc.text(L, textX, y);
+              para(optionText(q, k), q.s === 'sc' ? 'times' : 'helvetica', 'normal', q.s === 'sc' ? 11 : 10, BODY, textX + 16, textW - 16, 13.5, 'Questions');
+            });
+          }
+          y += 12;
+        });
+
+        // ---------- Part 2: answer key + explanations ----------
+        newPage();
+        y += 4;
+        doc.setFont('times', 'bold');
+        doc.setFontSize(20);
+        doc.setTextColor(...NAVY);
+        doc.text('Answers & explanations', M, y);
+        y += 12;
+        doc.setDrawColor(...GOLD);
+        doc.setLineWidth(2);
+        doc.line(M, y, W - M, y);
+        y += 22;
+
+        // Answer key grid
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9);
+        doc.setTextColor(...MUTED);
+        doc.text('ANSWER KEY', M, y);
+        y += 16;
+        const cols = 6, cellW = (W - 2 * M) / cols;
+        qs.forEach((q, i) => {
+          const cx = M + (i % cols) * cellW;
+          if (i % cols === 0 && i) y += 18;
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(10);
+          doc.setTextColor(...MUTED);
+          doc.text(`${i + 1}.`, cx, y);
+          doc.setFont('helvetica', 'bold');
+          doc.setTextColor(...GREEN);
+          doc.text(q.a, cx + 20, y);
+          if (answers && answers[i].choice !== q.a) {
+            doc.setTextColor(...RED);
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(8.5);
+            doc.text(answers[i].choice ? `(you: ${answers[i].choice})` : '(skipped)', cx + 31, y);
+          }
+        });
+        y += 30;
+
+        qs.forEach((q, i) => {
+          ensure(90, 'Answers & explanations');
+          // heading line
+          doc.setFillColor(...SOFT);
+          doc.roundedRect(M, y - 12, W - 2 * M, 18, 4, 4, 'F');
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(10);
+          doc.setTextColor(...NAVY);
+          doc.text(`Question ${i + 1}`, M + 8, y);
+          doc.setTextColor(...GREEN);
+          const ansTxt = `Answer: ${q.a}  ${optionText(q, 'ABCDE'.indexOf(q.a))}`;
+          doc.text(doc.splitTextToSize(ansTxt, W - 2 * M - 140)[0], M + 80, y);
+          if (answers) {
+            const a = answers[i];
+            const st = a.choice === q.a ? 'Correct' : a.choice ? `You chose ${a.choice}` : (a.timedOut ? 'Time ran out' : 'Skipped');
+            doc.setTextColor(...(a.choice === q.a ? GREEN : RED));
+            doc.text(st, W - M - 8, y, { align: 'right' });
+          }
+          y += 20;
+
+          rich(q, M + 4, W - 2 * M - 8, 10.5, 'Answers & explanations');
+          y += 4;
+
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(9.5);
+          doc.setTextColor(...GREEN);
+          ensure(14, 'Answers & explanations');
+          doc.text(`Why ${q.a} is correct`, M + 4, y);
+          y += 13;
+          String(q.x || '').split(/\n+/).filter(Boolean).forEach(p =>
+            para(p, 'helvetica', 'normal', 9.5, BODY, M + 4, W - 2 * M - 8, 13, 'Answers & explanations'));
+          if (q.c) para(`Corrected sentence: ${q.c}`, 'helvetica', 'italic', 9.5, MUTED, M + 4, W - 2 * M - 8, 13, 'Answers & explanations');
+          y += 5;
+
+          const wrong = ['A', 'B', 'C', 'D', 'E'].filter(L => L !== q.a && q.w && q.w[L]);
+          if (wrong.length) {
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(9.5);
+            doc.setTextColor(...RED);
+            ensure(14, 'Answers & explanations');
+            doc.text('Why the other choices are wrong', M + 4, y);
+            y += 13;
+            wrong.forEach(L => {
+              ensure(13, 'Answers & explanations');
+              doc.setFont('helvetica', 'bold');
+              doc.setFontSize(9.5);
+              doc.setTextColor(...(answers && answers[i].choice === L ? RED : MUTED));
+              doc.text(L, M + 8, y);
+              para(q.w[L], 'helvetica', 'normal', 9.5, BODY, M + 22, W - 2 * M - 26, 13, 'Answers & explanations');
+            });
+          }
+          y += 6;
+          doc.setDrawColor(...LINE);
+          doc.setLineWidth(0.6);
+          doc.line(M, y, W - M, y);
+          y += 22;
+        });
+
+        // Footer on every page
+        const pages = doc.getNumberOfPages();
+        for (let p = 1; p <= pages; p++) {
+          doc.setPage(p);
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(8.5);
+          doc.setTextColor(...MUTED);
+          doc.text(`Vocab Odyssey · ${cleanTitle}`, M, H - 30);
+          doc.text(`Page ${p} of ${pages}`, W - M, H - 30, { align: 'right' });
+        }
+
+        const slug = cleanTitle.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+        doc.save(`Vocab-Odyssey-SAT-${slug}${answers ? '-My-Results' : ''}.pdf`);
+      } catch (err) {
+        console.error(err);
+        alert('Couldn’t create the PDF. Check your internet connection and try again.');
+      } finally {
+        if (btn) btn.disabled = false;
+        if (label) label.textContent = original;
+      }
     }
 
     // Keyboard: A–E (or 1–5) to choose, Enter for next
