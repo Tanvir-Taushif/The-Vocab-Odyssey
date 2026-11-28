@@ -1123,6 +1123,76 @@
       color: var(--text);
     }
 
+    /* Example sentence from the chapter quizzes, on the back of the card */
+    .fc-example {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--line);
+      color: var(--muted);
+      font-family: var(--font-word);
+      font-size: 1rem;
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    .fc-example-label {
+      margin-bottom: 4px;
+      color: var(--faint);
+      font: 700 0.72rem var(--font-ui);
+      font-style: normal;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .fc-example mark {
+      padding: 0 3px;
+      border-radius: 4px;
+      background: var(--gold-soft);
+      color: var(--gold-ink);
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    /* Meaning first: the front shows the meaning (and the sentence with a blank) */
+    .fc-front.is-reverse {
+      justify-content: safe center;
+      overflow-y: auto;
+      padding-bottom: 56px;
+    }
+
+    .fc-front-meaning {
+      font-family: var(--font-word);
+      font-size: clamp(1.2rem, 4.8vw, 1.4rem);
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .fc-front-label {
+      margin-bottom: 10px;
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .fc-front-example {
+      margin-top: 14px;
+      color: var(--muted);
+      font-family: var(--font-word);
+      font-size: 0.98rem;
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    .fc-blank {
+      display: inline-block;
+      width: 3.4em;
+      height: 1em;
+      margin: 0 2px;
+      border-bottom: 2px solid var(--primary);
+      vertical-align: baseline;
+    }
+
     .fc-meaning.missing {
       color: var(--muted);
       font-size: 1rem;
@@ -1910,6 +1980,45 @@
       color: var(--muted);
       font-size: 0.86rem;
       line-height: 1.4;
+    }
+
+    .pr-mix {
+      margin-top: 12px;
+      padding: 14px;
+      background: var(--surface-2);
+      border-radius: var(--r-md);
+    }
+
+    .pr-mix-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .pr-mix-field span {
+      display: block;
+      margin: 0 2px 4px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .pr-mix-info {
+      margin: 10px 2px 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .pr-mix-info strong {
+      color: var(--text);
+    }
+
+    .pr-from {
+      margin-bottom: 8px;
+      color: var(--faint);
+      font-size: 0.78rem;
+      font-weight: 700;
     }
 
     .pr-note {
@@ -2999,7 +3108,7 @@
     <div id="cards-app-tab" class="tab-content">
       <div class="header">
         <h1>Flashcards</h1>
-        <p>Study by quiz or by meaning. Tap a card to flip it, and swipe to turn the page.</p>
+        <p>Study by quiz or by meaning. Tap a card to flip it, and swipe to turn the page. Turn on <strong>Meaning first</strong> to test yourself the other way round.</p>
       </div>
 
       <!-- Group list -->
@@ -3032,13 +3141,19 @@
               <div class="fc-face fc-front">
                 <button class="fc-speak" onclick="speakCard(event)" aria-label="Read word and meaning aloud"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
                 <div class="fc-word" id="fc-front-word"></div>
-                <div class="fc-hint">Tap to see the meaning</div>
+                <div class="fc-front-rev hidden" id="fc-front-rev">
+                  <div class="fc-front-label">Which word means…</div>
+                  <div class="fc-front-meaning" id="fc-front-meaning"></div>
+                  <div class="fc-front-example hidden" id="fc-front-example"></div>
+                </div>
+                <div class="fc-hint" id="fc-hint">Tap to see the meaning</div>
               </div>
               <div class="fc-face fc-back" id="fc-back">
                 <button class="fc-speak" onclick="speakCard(event)" aria-label="Read word and meaning aloud"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
                 <div class="fc-back-inner">
                   <div class="fc-back-word" id="fc-back-word"></div>
                   <div class="fc-meaning" id="fc-meaning"></div>
+                  <div class="fc-example hidden" id="fc-example"></div>
                   <button class="fc-open-search" onclick="openCardInSearch(event)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>See its Vocab Gang</span></button>
                 </div>
               </div>
@@ -3054,6 +3169,7 @@
 
         <div class="fc-secondary">
           <button class="fc-chip" id="fc-shuffle" onclick="toggleShuffle()"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></svg><span>Shuffle</span></button>
+          <button class="fc-chip" id="fc-reverse" onclick="toggleReverse()" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3v18"/><path d="m21 17-4 4-4-4"/><path d="M7 21V3"/><path d="m3 7 4-4 4 4"/></svg><span>Meaning first</span></button>
           <button class="fc-chip" onclick="restartDeck()"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Restart</span></button>
           <button class="fc-chip" onclick="downloadDeckPdf(this)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span>Word list PDF</span></button>
         </div>
@@ -3100,12 +3216,39 @@
 
         <label class="pr-label" for="pr-source">Use words from</label>
         <div class="select-wrap">
-          <select id="pr-source" class="quiz-select-box">
+          <select id="pr-source" class="quiz-select-box" onchange="prSourceChanged()">
             <option value="all">All words</option>
           </select>
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </div>
-        <p class="pr-note">Choose a quiz to practise the chapter you just studied. Each round has 10 questions.</p>
+        <!-- Mixed chapters: words from a range of chapters, mixed together -->
+        <div class="pr-mix hidden" id="pr-mix">
+          <label class="pr-mix-field">
+            <span>Book</span>
+            <div class="select-wrap">
+              <select id="pr-mix-book" class="quiz-select-box" onchange="prMixBookChanged()"></select>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+          </label>
+          <div class="pr-mix-row">
+            <label class="pr-mix-field">
+              <span>From</span>
+              <div class="select-wrap">
+                <select id="pr-mix-from" class="quiz-select-box" onchange="prMixRangeChanged('from')"></select>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </div>
+            </label>
+            <label class="pr-mix-field">
+              <span>To</span>
+              <div class="select-wrap">
+                <select id="pr-mix-to" class="quiz-select-box" onchange="prMixRangeChanged('to')"></select>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </div>
+            </label>
+          </div>
+          <p class="pr-mix-info" id="pr-mix-info"></p>
+        </div>
+        <p class="pr-note" id="pr-note">Choose a quiz to practise the chapter you just studied, or <strong>Mixed chapters</strong> to review several chapters together. Each round has 10 questions.</p>
 
         <div class="pr-start-row">
           <button class="btn-action" onclick="startPractice()"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></svg><span>Start round</span></button>
@@ -3122,6 +3265,7 @@
         <div class="fc-dots" id="pr-dots" aria-hidden="true"></div>
 
         <div class="pr-question" id="pr-question">
+          <div class="pr-from hidden" id="pr-from"></div>
           <div class="pr-prompt" id="pr-prompt"></div>
           <div class="pr-word" id="pr-word"></div>
         </div>
@@ -3783,6 +3927,7 @@
         loadingEl.classList.add('hidden');
 
         buildFlashcardGroups();
+        buildExampleMap();
         renderFlashcardGroups();
         populatePracticeSources();
         document.getElementById('fc-loading').classList.add('hidden');
@@ -4058,6 +4203,54 @@
     let fcDirection = 0;        // 1 = next, -1 = previous (drives the page-turn)
 
     // Words for a group come from the quiz's word bank (fallback: its dropdown options)
+    // ---- Example sentences: the chapter-quiz sentence each word is the answer to ----
+    let fcExamples = new Map();   // lowercase word -> [sentence with "____" for the word]
+    let fcReverse = false;        // Meaning first: the front shows the meaning, the back the word
+
+    function buildExampleMap() {
+      fcExamples = new Map();
+      (allQuizzes || []).forEach(quiz => (quiz.sets || []).forEach(set => (set.questions || []).forEach(q => {
+        const word = String(q.correct_answer || '').trim();
+        const text = String(q.text || q.question_text || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+        if (!word || !/_{2,}/.test(text)) return;          // needs a blank to put the word in
+        const key = word.toLowerCase();
+        if (!fcExamples.has(key)) fcExamples.set(key, []);
+        const list = fcExamples.get(key);
+        if (!list.includes(text)) list.push(text);
+      })));
+      // shortest sentence first: easiest to read on a card
+      fcExamples.forEach(list => list.sort((a, b) => a.length - b.length));
+    }
+
+    function getExample(word) {
+      const key = String(word || '').trim().toLowerCase();
+      const list = fcExamples.get(key) || fcExamples.get(key.replace(/\s*\(.*?\)\s*/g, ' ').trim());
+      return list && list.length ? list[0] : '';
+    }
+
+    // The sentence with the word filled in (highlighted), or with an empty blank (Meaning first)
+    function exampleHtml(sentence, word, blank) {
+      const parts = sentence.split(/_{2,}/);
+      return parts.map((part, i) => {
+        if (i === 0) return escapeHtml(part);
+        if (blank) return '<span class="fc-blank" aria-label="blank"></span>' + escapeHtml(part);
+        // "Laud" in the word list, but "Critics laud the novel" mid-sentence
+        const before = parts.slice(0, i).join('').trim();
+        const atStart = !before || /[.!?]$/.test(before);
+        const w = !atStart && /^[A-Z][a-z]/.test(word) ? word.charAt(0).toLowerCase() + word.slice(1) : word;
+        return `<mark>${escapeHtml(w)}</mark>` + escapeHtml(part);
+      }).join('');
+    }
+
+    function toggleReverse() {
+      stopListening();
+      fcReverse = !fcReverse;
+      const btn = document.getElementById('fc-reverse');
+      btn.classList.toggle('active', fcReverse);
+      btn.setAttribute('aria-pressed', String(fcReverse));
+      showCard();
+    }
+
     const FC_SECTIONS = [
       { key: 'ws1', label: 'Word Smart I' },
       { key: 'ws2', label: 'Word Smart II' },
@@ -4291,12 +4484,29 @@
       const word = fcOrder[fcIndex] || '';
       const meaning = getMeaning(word);
 
+      const example = getExample(word);
+      // Meaning first only works when there is a meaning to show
+      const reverse = fcReverse && !!meaning;
+      const front = card.querySelector('.fc-front');
+      front.classList.toggle('is-reverse', reverse);
+      front.scrollTop = 0;
+      document.getElementById('fc-front-word').classList.toggle('hidden', reverse);
+      document.getElementById('fc-front-rev').classList.toggle('hidden', !reverse);
+      document.getElementById('fc-hint').textContent = reverse ? 'Tap to see the word' : 'Tap to see the meaning';
       document.getElementById('fc-front-word').textContent = word;
+      document.getElementById('fc-front-meaning').textContent = reverse ? meaning : '';
+      const frontEx = document.getElementById('fc-front-example');
+      frontEx.innerHTML = reverse && example ? exampleHtml(example, word, true) : '';
+      frontEx.classList.toggle('hidden', !(reverse && example));
       document.getElementById('fc-back-word').textContent = word;
 
       const meaningEl = document.getElementById('fc-meaning');
       meaningEl.textContent = meaning || 'Meaning not found in the word list. Tap below to search for it.';
       meaningEl.classList.toggle('missing', !meaning);
+
+      const exEl = document.getElementById('fc-example');
+      exEl.innerHTML = example ? `<div class="fc-example-label">In a sentence</div>${exampleHtml(example, word, false)}` : '';
+      exEl.classList.toggle('hidden', !example);
       document.getElementById('fc-back').scrollTop = 0;
 
       const total = fcOrder.length;
@@ -4304,7 +4514,7 @@
       document.getElementById('fc-prev').disabled = fcIndex === 0;
       document.getElementById('fc-next').disabled = fcIndex >= total - 1;
       document.getElementById('fc-progress-bar').style.width = `${((fcIndex + 1) / total) * 100}%`;
-      card.setAttribute('aria-label', `Flashcard: ${word}. Tap to flip.`);
+      card.setAttribute('aria-label', reverse ? `Flashcard: ${meaning}. Tap to see the word.` : `Flashcard: ${word}. Tap to flip.`);
 
       // Small decks show dots, larger decks show a bar
       const useDots = total <= 15;
@@ -4519,9 +4729,12 @@
         return u;
       };
 
-      // Word slowly first, then the meaning
-      const parts = [makeUtterance(word, 0.8)];
-      if (meaning) parts.push(makeUtterance(meaning, 0.92));
+      // Word slowly first, then the meaning. Meaning first, front side: only the meaning
+      const onFront = !document.getElementById('fc-card').classList.contains('flipped');
+      const parts = (fcReverse && meaning && onFront)
+        ? [makeUtterance(meaning, 0.92)]
+        : [makeUtterance(word, 0.8)];
+      if (meaning && !(fcReverse && onFront)) parts.push(makeUtterance(meaning, 0.92));
 
       const done = () => { if (token === fcSpeechToken) setSpeakingState(false); };
       parts[parts.length - 1].onend = done;
@@ -4923,7 +5136,7 @@
 
     function populatePracticeSources() {
       const select = document.getElementById('pr-source');
-      let html = '<option value="all">All words</option>';
+      let html = '<option value="all">All words</option><option value="mix">Mixed chapters (choose a range)</option>';
       FC_SECTIONS.forEach(({ key, label }) => {
         const items = fcGroups.map((g, i) => ({ g, i })).filter(x => x.g.category === key);
         if (items.length === 0) return;
@@ -4932,6 +5145,62 @@
           + '</optgroup>';
       });
       select.innerHTML = html;
+
+      // books for Mixed chapters
+      const books = FC_SECTIONS.filter(({ key }) => fcGroups.some(g => g.category === key));
+      document.getElementById('pr-mix-book').innerHTML = books
+        .map(({ key, label }) => `<option value="${key}">${label}</option>`).join('');
+      prMixBookChanged();
+      prSourceChanged();
+    }
+
+    // ---- Mixed chapters: words from a range of chapters of one book, mixed in one round ----
+    function prMixGroups() {
+      const book = document.getElementById('pr-mix-book').value;
+      return fcGroups.map((g, i) => ({ g, i })).filter(x => x.g.category === book);
+    }
+
+    function prSourceChanged() {
+      const mix = document.getElementById('pr-source').value === 'mix';
+      document.getElementById('pr-mix').classList.toggle('hidden', !mix);
+    }
+
+    function prMixBookChanged() {
+      const items = prMixGroups();
+      const opts = items.map((x, k) => `<option value="${k}">${escapeHtml(x.g.shortTitle)}</option>`).join('');
+      const from = document.getElementById('pr-mix-from');
+      const to = document.getElementById('pr-mix-to');
+      from.innerHTML = opts;
+      to.innerHTML = opts;
+      from.value = '0';
+      to.value = String(Math.max(0, items.length - 1));
+      prMixInfo();
+    }
+
+    // keep From at or before To
+    function prMixRangeChanged(which) {
+      const from = document.getElementById('pr-mix-from');
+      const to = document.getElementById('pr-mix-to');
+      if (parseInt(from.value, 10) > parseInt(to.value, 10)) {
+        if (which === 'from') to.value = from.value; else from.value = to.value;
+      }
+      prMixInfo();
+    }
+
+    function prMixSelection() {
+      const items = prMixGroups();
+      const a = parseInt(document.getElementById('pr-mix-from').value, 10) || 0;
+      const b = parseInt(document.getElementById('pr-mix-to').value, 10);
+      return items.slice(a, (isNaN(b) ? items.length - 1 : b) + 1);
+    }
+
+    function prMixInfo() {
+      const sel = prMixSelection();
+      const words = new Set();
+      sel.forEach(x => x.g.words.forEach(w => words.add(w.trim().toLowerCase())));
+      document.getElementById('pr-mix-info').innerHTML = sel.length
+        ? `<strong>${sel.length}</strong> ${sel.length === 1 ? 'chapter' : 'chapters'} · <strong>${words.size}</strong> words, mixed together in every round`
+        : '';
     }
 
     function selectPracticeMode(mode) {
@@ -4943,8 +5212,22 @@
       });
     }
 
+    // word -> chapter it was first taken from (shown on each question in Mixed chapters)
+    let prWordChapter = new Map();
+
     function prGetPool() {
       const value = document.getElementById('pr-source').value;
+      prWordChapter = new Map();
+      if (value === 'mix') {
+        const pool = [];
+        prMixSelection().forEach(x => x.g.words.forEach(w => {
+          const k = w.trim().toLowerCase();
+          if (!wordToGangs.has(k) || prWordChapter.has(k)) return;
+          prWordChapter.set(k, x.g.shortTitle);
+          pool.push(k);
+        }));
+        return pool;
+      }
       if (value === 'all' || !fcGroups[value]) return prAllWords;
       return fcGroups[value].words
         .map(w => w.trim().toLowerCase())
@@ -5165,6 +5448,12 @@
         document.getElementById('pr-prompt').textContent = 'Three of these words share a meaning. Which one doesn’t belong?';
         wordEl.classList.add('hidden');
       }
+      // Mixed chapters: say which chapter the question's word comes from
+      const fromEl = document.getElementById('pr-from');
+      const chapter = q.type === 'synonym' ? prWordChapter.get(String(q.word).toLowerCase()) : null;
+      fromEl.textContent = chapter ? `From ${chapter}` : '';
+      fromEl.classList.toggle('hidden', !chapter);
+
       card.classList.remove('pr-in');
       void card.offsetWidth;
       card.classList.add('pr-in');

@@ -49,6 +49,8 @@ I built **Vocab Odyssey** to solve that bottleneck: to make revision faster, mor
 ### 🃏 Flashcards
 - Study **by quiz** (every Word Smart and IBA chapter) or **by meaning** (all 299 Vocab Gangs).
 - Tap a card to flip it, swipe to move between cards, and shuffle or restart the deck.
+- **Example sentences:** the back of each card shows the word used in a sentence from its chapter quiz, with the word highlighted.
+- **Meaning first:** turn the deck around to test recall the way IBA questions do. The front shows the meaning (and the example sentence with a blank); flip to see the word.
 - **Read aloud:** tap the speaker button to hear the word and its meaning.
 - **Listening mode:** the app reads a whole deck hands-free, card by card, so you can revise on the go with earphones. Slow (0.75x) and normal speeds are available.
 - **Word list PDF:** download any deck as a clean one-page sheet for paper revision.
@@ -58,7 +60,7 @@ Exam-style questions generated fresh every round from the Vocab Gangs:
 - **Synonym challenge:** pick the word closest in meaning.
 - **Odd one out:** find the word that doesn't belong with the other three.
 
-Each round has 10 questions, drawn from all words or from a specific chapter. Every answer comes with an explanation (both meanings and the Vocab Gang they share), and the results screen lists the words to review. Wrong options are always taken from unrelated word families, so there is only ever one fair answer.
+Each round has 10 questions, drawn from all words, from a specific chapter, or from **Mixed chapters**: pick a book and a range of chapters (for example Quick Quiz 01 to 10) and the words from all of them are mixed in one round, so you review several chapters together and learn to tell look-alike words apart. Each question shows which chapter its word comes from. Every answer comes with an explanation (both meanings and the Vocab Gang they share), and the results screen lists the words to review. Wrong options are always taken from unrelated word families, so there is only ever one fair answer.
 
 ### 📝 Timed Chapter Quizzes
 - Three tabs at the top of the Quizzes section: **Word Smart | IBA | SAT**.
@@ -104,9 +106,9 @@ In both modes:
 # 🎯 Recommended Study Workflow
 
 1. **📖 Read the chapter** in Word Smart or your IBA list to learn the baseline meanings.
-2. **🃏 Revise with Flashcards.** Open the chapter's deck, flip through the cards, or use Listening mode on the go.
+2. **🃏 Revise with Flashcards.** Open the chapter's deck, flip through the cards (read the example sentence on the back), or use Listening mode on the go. Once you know the words, switch on **Meaning first** and recall each word from its meaning.
 3. **🔍 Explore the Vocab Gangs.** Search any confusing word to see its family of related words, and study that family as flashcards.
-4. **🎯 Play a Practice round** with the chapter's words to test synonyms and word families.
+4. **🎯 Play a Practice round** with the chapter's words to test synonyms and word families. Every few chapters, play a **Mixed chapters** round with everything you've studied so far.
 5. **📝 Take the timed chapter quiz** (Set A, then Set B) to apply the words in context.
 6. **🎓 Preparing for the SAT?** Learn each test in **Study mode** (answer and explanation after every question), then check yourself with a quick round of 10 or a full test in **Quiz mode**.
 7. **📊 Review your mistakes.** Tap any word in the Word Bank or results to look it up instantly.
