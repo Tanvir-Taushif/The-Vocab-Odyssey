@@ -6,7 +6,7 @@
 
 **Vocab Odyssey** is a free vocabulary learning web app built to be used **alongside Word Smart I & II, IBA admission preparation and SAT practice**.
 
-Reading the book is essential, but revising chapters, comparing similar words and practising active recall from paper is slow. Vocab Odyssey turns the book's word lists into an interactive study loop: **meaning-based word families (Vocab Gangs), flashcards with read-aloud, exam-style practice games, timed chapter quizzes and SAT practice tests with full explanations**, all in one place and on any device.
+Reading the book is essential, but revising chapters, comparing similar words and practising active recall from paper is slow. Vocab Odyssey turns the book's word lists into an interactive study loop: **meaning-based word families (Vocab Gangs), flashcards with read-aloud, exam-style practice games, timed chapter quizzes, and SAT practice with a Study mode and a Quiz mode, both with full explanations**, all in one place and on any device.
 
 ---
 
@@ -74,11 +74,22 @@ The **SAT** tab in Quizzes covers the three classic SAT Writing question types:
 - **Improving Sentences:** pick the best version of the underlined part.
 - **Identifying Sentence Errors:** spot the underlined part that contains an error, or choose *No error*.
 
-How it works:
+Two modes, chosen with the **Study | Quiz** switch at the top of the SAT tab:
+
+**📖 Study mode** (opens by default), for learning:
+- Pick a section and an **original test**, then work through it **one question at a time** with **1 minute** per question.
+- Press **Check answer** (or **Show answer** if you haven't chosen one), or let the clock run out: the answer appears **straight away**, without waiting for the end of the test.
+- The correct option turns green and a wrong choice turns red, with the **explanation**, the corrected sentence where there is one, and **why each wrong choice is wrong** right under the question.
+- The clock **pauses while you read**; press **Next question** when you're ready. The progress dots turn green or red as you go.
+- At the end you get your score, the full review and a button to go straight to the **next test**.
+
+**⏱️ Quiz mode**, for practice under exam pressure:
 - Take an **original full test**, or a **quick round of 10** random questions from a section.
 - **One question at a time** with a **45-second timer** per question; it turns amber and then red, and moves on automatically at zero.
-- Keyboard shortcuts on laptops: **A–E** or **1–5** to choose, **Enter** to submit.
 - After submitting, every question shows the **correct answer**, a full **explanation** and **why each wrong choice is wrong**.
+
+In both modes:
+- Keyboard shortcuts on laptops: **A–E** or **1–5** to choose, **Enter** to submit (in Study mode, Enter checks the answer, then Enter again moves on).
 - Vocabulary from the question that is also in the Vocab Gangs appears as chips you can tap to open in Search.
 - **PDF downloads:** each test with its answer key and full explanations, and your own results after a round.
 - The SAT questions load only when you open the SAT tab, so the rest of the app stays fast.
@@ -97,7 +108,7 @@ How it works:
 3. **🔍 Explore the Vocab Gangs.** Search any confusing word to see its family of related words, and study that family as flashcards.
 4. **🎯 Play a Practice round** with the chapter's words to test synonyms and word families.
 5. **📝 Take the timed chapter quiz** (Set A, then Set B) to apply the words in context.
-6. **🎓 Preparing for the SAT?** Take a quick round of 10, then a full test, and read why each wrong choice is wrong.
+6. **🎓 Preparing for the SAT?** Learn each test in **Study mode** (answer and explanation after every question), then check yourself with a quick round of 10 or a full test in **Quiz mode**.
 7. **📊 Review your mistakes.** Tap any word in the Word Bank or results to look it up instantly.
 
 ---

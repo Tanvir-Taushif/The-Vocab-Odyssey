@@ -2268,6 +2268,59 @@
       margin-bottom: 14px;
     }
 
+    /* Study | Quiz switch at the top of the SAT panel */
+    .sat-kind {
+      margin-bottom: 8px;
+    }
+
+    .sat-kind-desc {
+      margin: 0 2px 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    /* Study: the answer and explanation appear right under the question */
+    .sat-feedback {
+      margin-top: 14px;
+      padding: 18px 18px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--line);
+      border-radius: var(--r-md);
+      animation: tab-in 0.28s ease;
+    }
+
+    .sat-feedback.is-right { border-left-color: var(--success); }
+    .sat-feedback.is-wrong { border-left-color: var(--danger); }
+    .sat-feedback.is-skipped { border-left-color: var(--gold); }
+
+    .sat-verdict {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .is-right .sat-verdict { color: var(--success); }
+    .is-wrong .sat-verdict { color: var(--danger); }
+    .is-skipped .sat-verdict { color: var(--gold-ink); }
+
+    .sat-verdict .icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    .sat-feedback .sat-explain {
+      margin-top: 0;
+    }
+
+    .timer-sticky.paused .timer-fill {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
     .sat-info {
       display: flex;
       flex-wrap: wrap;
@@ -3088,7 +3141,7 @@
       <div class="quiz-container">
         <div class="header">
           <h1>Quizzes</h1>
-          <p>Word Smart and IBA quizzes give 30 seconds per question; SAT gives 45.</p>
+          <p>Word Smart and IBA quizzes give 30 seconds per question. SAT has a Study mode (1 minute, answer shown right away) and a Quiz mode (45 seconds, answers at the end).</p>
         </div>
 
         <!-- Source switcher: Word Smart | IBA | SAT -->
@@ -3102,6 +3155,11 @@
         <div id="sat-panel" class="hidden">
           <!-- Setup -->
           <div id="sat-setup">
+            <div class="set-tabs sat-kind" role="tablist" aria-label="SAT mode">
+              <button class="set-btn active" id="sat-kind-study" role="tab" aria-selected="true" onclick="selectSatKind('study')">Study</button>
+              <button class="set-btn" id="sat-kind-quiz" role="tab" aria-selected="false" onclick="selectSatKind('quiz')">Quiz</button>
+            </div>
+            <p class="sat-kind-desc" id="sat-kind-desc"></p>
             <span class="pr-label">Choose a section</span>
             <div class="sat-sections" id="sat-sections">
               <button class="pr-mode active" data-sec="sc" aria-pressed="true" onclick="selectSatSection('sc')">
@@ -3142,7 +3200,7 @@
             <div class="pr-start-row">
               <button class="btn-action" id="sat-start-btn" onclick="startSat()"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></svg><span>Start</span></button>
             </div>
-            <p class="pr-note">One question at a time, 45 seconds each. When the clock runs out, the test moves on. Answers, explanations and why each wrong choice is wrong appear after you submit.</p>
+            <p class="pr-note" id="sat-note"></p>
             <p id="sat-loading" class="no-results hidden">Loading SAT questions...</p>
           </div>
 
@@ -3165,10 +3223,11 @@
               <div class="sat-q" id="sat-q"></div>
             </div>
             <div class="pr-options sat-options" id="sat-options"></div>
+            <div id="sat-feedback" class="hidden" aria-live="polite"></div>
             <div class="sat-play-actions">
               <button class="btn-action" id="sat-next" onclick="satAdvance(false)">Skip</button>
             </div>
-            <p class="sat-hint">Keys: A–E to choose · Enter for next</p>
+            <p class="sat-hint" id="sat-hint">Keys: A–E to choose · Enter for next</p>
           </div>
 
           <!-- Results -->
@@ -5288,7 +5347,8 @@
     // ==========================================================================
     // SAT PRACTICE — CrackSAT Sentence Completion, Improving Sentences, Sentence Errors
     // ==========================================================================
-    const SAT_SECONDS = 45;
+    const SAT_SECONDS = 45;          // Quiz: per question, answers at the end
+    const SAT_STUDY_SECONDS = 60;    // Study: per question, answer and explanation right after
     const SAT_ROUND = 10;
     const SAT_LETTERS = ['A', 'B', 'C', 'D', 'E'];
 
@@ -5296,7 +5356,9 @@
     let satTests = {};           // section -> Map(testNo -> [questions])
     let satLoading = null;
     let satSection = 'sc';
-    let satMode = 'test';        // 'test' | 'quick'
+    let satMode = 'test';        // 'test' | 'quick' (Quiz only)
+    let satKind = 'study';       // 'study' (one test, answer after each question) | 'quiz'
+    let satRevealed = false;     // Study: answer of the current question is showing
     let satQs = [];              // questions in the current run
     let satAnswers = [];         // [{ choice: 'A'..'E' | null, timedOut: bool, secs }]
     let satIdx = 0;
@@ -5358,6 +5420,20 @@
       renderSatSetup();
     }
 
+    function selectSatKind(kind) {
+      satKind = kind;
+      renderSatSetup();
+    }
+
+    function satIsStudy() {
+      return satKind === 'study';
+    }
+
+    // seconds per question in the current mode
+    function satSecs() {
+      return satIsStudy() ? SAT_STUDY_SECONDS : SAT_SECONDS;
+    }
+
     function satTestChanged() {
       renderSatInfo();
     }
@@ -5370,6 +5446,19 @@
       });
       document.getElementById('sat-mode-test').classList.toggle('active', satMode === 'test');
       document.getElementById('sat-mode-quick').classList.toggle('active', satMode === 'quick');
+      const study = satIsStudy();
+      [['sat-kind-study', study], ['sat-kind-quiz', !study]].forEach(([id, on]) => {
+        const b = document.getElementById(id);
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      document.getElementById('sat-kind-desc').textContent = study
+        ? 'Study one test at a time. Each question has 1 minute; when you check your answer or the time runs out, the correct answer and the explanation appear straight away.'
+        : 'Practise under test conditions: 45 seconds per question, and all answers and explanations at the end.';
+      document.getElementById('sat-note').textContent = study
+        ? 'One question at a time, 1 minute each. Pick an answer and press Check answer (or wait for the clock): you see the right answer, the explanation and why each wrong choice is wrong, then move on when you are ready.'
+        : 'One question at a time, 45 seconds each. When the clock runs out, the test moves on. Answers, explanations and why each wrong choice is wrong appear after you submit.';
+      document.querySelector('.sat-modes').classList.toggle('hidden', study);
       if (!satData) return;
 
       document.querySelectorAll('.sat-sec-meta').forEach(el => {
@@ -5378,8 +5467,9 @@
         el.textContent = m ? `${m.size} tests · ${n} questions` : '';
       });
 
-      document.getElementById('sat-test-picker').classList.toggle('hidden', satMode !== 'test');
-      document.getElementById('sat-pdf-row').classList.toggle('hidden', satMode !== 'test');
+      const byTest = study || satMode === 'test';
+      document.getElementById('sat-test-picker').classList.toggle('hidden', !byTest);
+      document.getElementById('sat-pdf-row').classList.toggle('hidden', !byTest);
 
       const sel = document.getElementById('sat-test-select');
       const prev = sel.dataset.sec === satSection ? sel.value : '';
@@ -5402,12 +5492,17 @@
       const info = document.getElementById('sat-info');
       const m = satTests[satSection];
       let n, extra = '';
-      if (satMode === 'test') {
+      if (satIsStudy() || satMode === 'test') {
         const t = parseInt(document.getElementById('sat-test-select').value, 10);
         n = (m.get(t) || []).length;
       } else {
         n = SAT_ROUND;
         extra = `<span>Random questions from all ${m.size} tests</span>`;
+      }
+      if (satIsStudy()) {
+        info.innerHTML = `<span><strong>${n}</strong> questions</span>
+          <span><strong>1 min</strong> each</span><span>Answer and explanation after every question</span>`;
+        return;
       }
       info.innerHTML = `<span><strong>${n}</strong> questions</span>
         <span><strong>${SAT_SECONDS} sec</strong> each (${formatTime(n * SAT_SECONDS)} total)</span>${extra}`;
@@ -5426,10 +5521,10 @@
 
       if (opts && opts.retake) {
         // keep satQs / labels, just reset answers
-      } else if (satMode === 'test') {
+      } else if (satIsStudy() || satMode === 'test') {
         const t = parseInt(document.getElementById('sat-test-select').value, 10);
         satQs = (m.get(t) || []).slice();
-        satRunLabel = `${secName} · Test ${t}`;
+        satRunLabel = `${secName} · Test ${t}${satIsStudy() ? ' · Study' : ''}`;
         satRunKey = `${satSection}-${t}`;
       } else {
         const pool = [];
@@ -5446,6 +5541,9 @@
 
       satAnswers = satQs.map(() => ({ choice: null, timedOut: false, secs: 0 }));
       satIdx = 0;
+      document.getElementById('sat-hint').textContent = satIsStudy()
+        ? 'Keys: A–E to choose · Enter to check the answer, Enter again for the next question'
+        : 'Keys: A–E to choose · Enter for next';
       satShowView('sat-play');
       renderSatQuestion();
       clearInterval(satTimer);
@@ -5473,7 +5571,10 @@
       document.getElementById('sat-dots').innerHTML = satQs.map((_, i) => {
         const a = satAnswers[i];
         let cls = 'fc-dot';
-        if (i === satIdx) cls += ' current';
+        if (satIsStudy() && (i < satIdx || (i === satIdx && satRevealed))) {
+          cls += a.choice === satQs[i].a ? ' right' : ' wrong';     // Study: how each answered question went
+          if (i === satIdx) cls += ' current';
+        } else if (i === satIdx) cls += ' current';
         else if (i < satIdx) cls += a.choice ? ' done' : ' skipped';
         return `<span class="${cls}"></span>`;
       }).join('');
@@ -5482,10 +5583,15 @@
     function renderSatQuestion() {
       const q = satQs[satIdx];
       const sec = satData.sections[q.s];
-      satTimeLeft = SAT_SECONDS;
+      satTimeLeft = satSecs();
+      satRevealed = false;
+      const fb = document.getElementById('sat-feedback');
+      fb.className = 'hidden';
+      fb.innerHTML = '';
+      document.getElementById('sat-timer-bar').classList.remove('paused');
 
       document.getElementById('sat-counter').textContent = `${satIdx + 1} / ${satQs.length}`;
-      document.getElementById('sat-q-label').textContent = satMode === 'quick'
+      document.getElementById('sat-q-label').textContent = (!satIsStudy() && satMode === 'quick')
         ? `${sec.name} · from Test ${q.t}`
         : satRunLabel;
       document.getElementById('sat-instructions').textContent = sec.instructions;
@@ -5514,15 +5620,24 @@
 
     function satRefreshChoice() {
       const a = satAnswers[satIdx];
-      document.querySelectorAll('#sat-options .pr-option').forEach(btn =>
-        btn.classList.toggle('selected', btn.dataset.letter === a.choice));
+      if (!satRevealed) {                 // once the answer shows, the options keep their right / wrong colours
+        document.querySelectorAll('#sat-options .pr-option').forEach(btn =>
+          btn.classList.toggle('selected', btn.dataset.letter === a.choice));
+      }
       const last = satIdx === satQs.length - 1;
+      if (satIsStudy()) {
+        document.getElementById('sat-next').textContent = !satRevealed
+          ? (a.choice ? 'Check answer' : 'Show answer')
+          : (last ? 'See summary' : 'Next question');
+        return;
+      }
       document.getElementById('sat-next').textContent = last
         ? 'Submit test'
         : (a.choice ? 'Next question' : 'Skip');
     }
 
     function satSelect(letter) {
+      if (satRevealed) return;            // Study: answer already shown, choice is locked
       const a = satAnswers[satIdx];
       a.choice = letter;
       satRefreshChoice();
@@ -5534,7 +5649,7 @@
       const bar = document.getElementById('sat-timer-bar');
       bar.classList.toggle('warn', t <= 15 && t > 5);
       bar.classList.toggle('danger', t <= 5);
-      document.getElementById('sat-timer-fill').style.width = `${(t / SAT_SECONDS) * 100}%`;
+      document.getElementById('sat-timer-fill').style.width = `${(t / satSecs()) * 100}%`;
     }
 
     // The clock only runs while the SAT question is actually on screen
@@ -5547,6 +5662,7 @@
 
     function satTick() {
       if (!satIsVisible()) return;
+      if (satRevealed) return;            // Study: the clock stops while you read the explanation
       satTimeLeft--;
       satAnswers[satIdx].secs++;
       satUpdateClock();
@@ -5556,6 +5672,11 @@
     function satAdvance(timedOut) {
       const a = satAnswers[satIdx];
       if (timedOut && !a.choice) a.timedOut = true;
+      // Study: the first press (or the clock) shows the answer; the next press moves on
+      if (satIsStudy() && !satRevealed) {
+        satReveal();
+        return;
+      }
       if (satIdx >= satQs.length - 1) {
         finishSat(false);
         return;
@@ -5574,6 +5695,73 @@
       renderSatResults(score, total, unanswered, early);
       satShowView('sat-results');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ---------- study: show the answer straight away ----------
+    function satReveal() {
+      const q = satQs[satIdx];
+      const a = satAnswers[satIdx];
+      satRevealed = true;
+      const right = a.choice === q.a;
+
+      document.querySelectorAll('#sat-options .pr-option').forEach(btn => {
+        const L = btn.dataset.letter;
+        btn.disabled = true;
+        btn.classList.remove('selected');
+        if (L === q.a) btn.classList.add('correct');
+        else if (L === a.choice) btn.classList.add('wrong');
+        else btn.classList.add('dim');
+      });
+
+      const bar = document.getElementById('sat-timer-bar');
+      bar.classList.add('paused');
+      bar.classList.remove('warn', 'danger');
+
+      const state = right ? 'is-right' : (a.choice ? 'is-wrong' : 'is-skipped');
+      const icon = right
+        ? '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
+        : '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>';
+      const verdict = right ? `Correct: ${q.a}`
+        : a.choice ? `Not quite. You chose ${a.choice}; the answer is ${q.a}.`
+        : (a.timedOut ? `Time is up. The answer is ${q.a}.` : `The answer is ${q.a}.`);
+
+      const fb = document.getElementById('sat-feedback');
+      fb.className = `sat-feedback ${state}`;
+      fb.innerHTML = `<div class="sat-verdict">${icon}<span>${verdict}</span></div>${satExplainHtml(q, a.choice, right)}`;
+
+      renderSatDots();
+      satRefreshChoice();
+      const btn = document.getElementById('sat-next');
+      btn.focus({ preventScroll: true });
+      fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // Explanation block shared by Study (after each question) and the review (after the test)
+    function satExplainHtml(q, choice, right) {
+      const paras = String(q.x || '').split(/\n+/).filter(Boolean)
+        .map(p => `<p>${escapeHtml(p)}</p>`).join('');
+      const corrected = q.c ? `<p class="sat-corrected">Corrected sentence: <em>${escapeHtml(q.c)}</em></p>` : '';
+      const skill = q.sk ? `<div class="sat-skill">Skill: ${escapeHtml(q.sk)}</div>` : '';
+
+      const why = SAT_LETTERS.filter(L => L !== q.a && q.w && q.w[L]).map(L =>
+        `<li><span class="pr-key${L === choice ? ' chosen' : ''}">${L}</span><span>${escapeHtml(q.w[L])}</span></li>`).join('');
+
+      const vocab = satVocabWords(q);
+      const lookup = vocab.length
+        ? `<div class="sat-lookup">Look up in Vocab Gangs: ${vocab.map(w =>
+            `<button class="pr-review-word" data-word="${escapeHtml(w)}" onclick="lookupWordFromBank(this.dataset.word)">${escapeHtml(w)}</button>`).join('')}</div>`
+        : '';
+
+      return `
+          <div class="sat-explain">
+            <div class="sat-explain-title">Why ${q.a} is correct</div>
+            ${paras}${corrected}${skill}
+          </div>
+          ${why ? `<details class="sat-why"${right ? '' : ' open'}>
+            <summary>Why the other choices are wrong</summary>
+            <ul>${why}</ul>
+          </details>` : ''}
+          ${lookup}`;
     }
 
     // ---------- results & review ----------
@@ -5610,20 +5798,6 @@
         return `<li class="${cls}"><span class="pr-key">${L}</span><span>${escapeHtml(satOptionText(q, k))}</span>${tag ? `<span class="sat-tag">${tag}</span>` : ''}</li>`;
       }).join('');
 
-      const paras = String(q.x || '').split(/\n+/).filter(Boolean)
-        .map(p => `<p>${escapeHtml(p)}</p>`).join('');
-      const corrected = q.c ? `<p class="sat-corrected">Corrected sentence: <em>${escapeHtml(q.c)}</em></p>` : '';
-      const skill = q.sk ? `<div class="sat-skill">Skill: ${escapeHtml(q.sk)}</div>` : '';
-
-      const why = SAT_LETTERS.filter(L => L !== q.a && q.w && q.w[L]).map(L =>
-        `<li><span class="pr-key${L === a.choice ? ' chosen' : ''}">${L}</span><span>${escapeHtml(q.w[L])}</span></li>`).join('');
-
-      const vocab = satVocabWords(q);
-      const lookup = vocab.length
-        ? `<div class="sat-lookup">Look up in Vocab Gangs: ${vocab.map(w =>
-            `<button class="pr-review-word" data-word="${escapeHtml(w)}" onclick="lookupWordFromBank(this.dataset.word)">${escapeHtml(w)}</button>`).join('')}</div>`
-        : '';
-
       return `
         <div class="sat-review-item ${state}" data-state="${state}">
           <div class="sat-review-head">
@@ -5632,15 +5806,7 @@
           </div>
           <div class="sat-q">${satQuestionHtml(q)}</div>
           <ul class="sat-opt-list">${opts}</ul>
-          <div class="sat-explain">
-            <div class="sat-explain-title">Why ${q.a} is correct</div>
-            ${paras}${corrected}${skill}
-          </div>
-          ${why ? `<details class="sat-why"${right ? '' : ' open'}>
-            <summary>Why the other choices are wrong</summary>
-            <ul>${why}</ul>
-          </details>` : ''}
-          ${lookup}
+          ${satExplainHtml(q, a.choice, right)}
         </div>`;
     }
 
@@ -5650,7 +5816,7 @@
         : pct >= 50 ? 'Good effort. Review the explanations below.'
         : 'Read through the explanations below, then try again.';
       const wrong = total - score;
-      const nextT = satMode === 'test' && satRunKey
+      const nextT = (satIsStudy() || satMode === 'test') && satRunKey
         ? parseInt(satRunKey.split('-')[1], 10) + 1 : null;
       const hasNext = nextT && satTests[satSection].has(nextT);
 
@@ -5662,7 +5828,7 @@
           <p class="score-message"><span class="score-pct">${pct}%</span> &nbsp;${message}</p>
         </div>
         <div class="pr-result-actions">
-          <button class="btn-action" onclick="${hasNext ? `satGoTest(${nextT})` : 'startSat()'}">${hasNext ? `Next: Test ${nextT}` : (satMode === 'quick' ? 'New round' : 'Retake test')}</button>
+          <button class="btn-action" onclick="${hasNext ? `satGoTest(${nextT})` : 'startSat()'}">${hasNext ? `Next: Test ${nextT}` : (!satIsStudy() && satMode === 'quick' ? 'New round' : (satIsStudy() ? 'Study again' : 'Retake test'))}</button>
           <button class="btn-action btn-secondary" onclick="satBackToSetup()">Change test</button>
         </div>
         <div class="sat-filter" role="group" aria-label="Filter review">
@@ -5689,7 +5855,7 @@
     }
 
     function satGoTest(t) {
-      satMode = 'test';
+      if (!satIsStudy()) satMode = 'test';
       renderSatSetup();
       document.getElementById('sat-test-select').value = t;
       startSat();
