@@ -19473,7 +19473,7 @@
           "doleful",
           "dolt",
           "dotage",
-          "double",
+          "double entendre",
           "dour",
           "downcast",
           "downplay",
@@ -19516,7 +19516,7 @@
           {
             "question_number": 7,
             "text": "The film's title had a clever ___________ that gave it both a literal and a hidden meaning.",
-            "correct_answer": "double"
+            "correct_answer": "double entendre"
           },
           {
             "question_number": 8,
@@ -19553,7 +19553,7 @@
           "doleful",
           "dolt",
           "dotage",
-          "double",
+          "double entendre",
           "dour",
           "downcast",
           "downplay",
@@ -19621,7 +19621,7 @@
           {
             "question_number": 12,
             "text": "The comedian’s joke relied on a clever ___________, amusing the audience with its playful ambiguity.",
-            "correct_answer": "double"
+            "correct_answer": "double entendre"
           }
         ]
       }
